@@ -27,6 +27,11 @@ issue or a pull request at
   reading, not from years in the booth. If I have the practice wrong, tell me.
 - **Working interpreters.** The job pages cover certification, pay and the rules of the
   job. If something there is out of date or wrong for your state, say so.
+- **Court and immigration job advice.** The words and the calls now cover three fields,
+  but the practice test is still twelve medical scenarios and the steps to paid work
+  still describe the 40-hour medical course. Court interpreting has its own path, its
+  own exams and its own stricter code. If you have walked it, that is the most useful
+  thing you could add.
 - **Careers advice.** How you actually got hired, what the tests were really like, which
   agencies are worth it, what you wish you had known. That is the part no handbook covers
   and it would help the people using this.

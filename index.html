@@ -1609,20 +1609,20 @@ const CALL = Object.fromEntries(CALLS.map(c => [c.id, c]));
 
 /* ---------- Rules, lines, test ---------- */
 const RULES = [
-  ['Say everything', 'បកប្រែឱ្យគ្រប់', 'Don’t add, skip or change anything. That includes rude words, “I don’t know,” and things the patient says only to you.'],
-  ['Keep it private', 'រក្សាការសម្ងាត់', 'Never talk about a patient with family, friends or people at the temple. Destroy your notes when the session ends.'],
-  ['Stay in the middle', 'រក្សាអព្យាក្រឹតភាព', 'No advice and no opinions, even when someone asks you. Interpret the question and let the doctor answer.'],
+  ['Say everything', 'បកប្រែឱ្យគ្រប់', 'Don’t add, skip or change anything. That includes rude words, “I don’t know,” and things a person says only to you.'],
+  ['Keep it private', 'រក្សាការសម្ងាត់', 'Never talk about the person you interpreted for with family, friends or people at the temple. Destroy your notes when the session ends.'],
+  ['Stay in the middle', 'រក្សាអព្យាក្រឹតភាព', 'No advice and no opinions, even when someone asks you. Interpret the question and let the doctor, the lawyer or the officer answer.'],
   ['Speak as “I”', 'និយាយជា «ខ្ញុំ»', 'Say “My stomach hurts,” not “She says her stomach hurts.” Your voice stands in for the speaker’s.'],
   ['Stop and ask', 'ឈប់ ហើយសួរបញ្ជាក់', 'If you miss a word or a number, stop the session and ask. Guessing is the most dangerous thing an interpreter can do.'],
-  ['Know your limits', 'ស្គាល់ដែនកំណត់របស់អ្នក', 'Turn down a job if the patient is family, or if the subject is too hard for you. Don’t drive patients, hold their money or fill out their forms.'],
-  ['Clear up mix-ups about culture', 'ពន្យល់ពេលយល់ច្រឡំរឿងវប្បធម៌', 'If a custom like coining could be misread, tell both sides there may be a misunderstanding. Then step back and let them talk.']
+  ['Know your limits', 'ស្គាល់ដែនកំណត់របស់អ្នក', 'Turn down a job if the person is family, or if the subject is too hard for you. Don’t drive people, hold their money or fill out their forms.'],
+  ['Clear up mix-ups about culture', 'ពន្យល់ពេលយល់ច្រឡំរឿងវប្បធម៌', 'In a clinic, if a custom like coining could be misread, tell both sides there may be a misunderstanding, then step back and let them talk. In court, don’t: interpret the words and leave the explaining to the lawyers.']
 ];
 const LINES = [
   ['open', 'Start every session', 'Hello, I am your Khmer interpreter. I will interpret everything you both say and keep it private. Please use short sentences and pause for me.', 'ជម្រាបសួរ ខ្ញុំជាអ្នកបកប្រែភាសាខ្មែររបស់អ្នក។ ខ្ញុំនឹងបកប្រែគ្រប់យ៉ាងដែលអ្នកទាំងពីរនិយាយ ហើយរក្សាការសម្ងាត់។ សូមនិយាយខ្លីៗ ហើយឈប់បន្តិច ដើម្បីឱ្យខ្ញុំបកប្រែ។'],
   ['repeat', 'You missed something', 'The interpreter needs you to repeat that, please.', 'អ្នកបកប្រែសូមឱ្យអ្នកនិយាយម្តងទៀត។'],
   ['clarify', 'You don’t know a word', 'The interpreter would like to check what that word means.', 'អ្នកបកប្រែសូមសួរបញ្ជាក់អំពីអត្ថន័យនៃពាក្យនោះ។'],
   ['slow', 'They talk too fast', 'The interpreter asks you to speak more slowly, please.', 'អ្នកបកប្រែសូមឱ្យអ្នកនិយាយយឺតៗជាងនេះបន្តិច។'],
-  ['advice', 'The patient asks for your advice', 'I can’t give advice, but I can interpret your question for the doctor.', 'ខ្ញុំមិនអាចផ្តល់យោបល់បានទេ ប៉ុន្តែខ្ញុំអាចបកប្រែសំណួររបស់អ្នកជូនគ្រូពេទ្យបាន។'],
+  ['advice', 'They ask you what they should do', 'I can’t give advice, but I can interpret your question for them.', 'ខ្ញុំមិនអាចផ្តល់យោបល់បានទេ ប៉ុន្តែខ្ញុំអាចបកប្រែសំណួររបស់អ្នកជូនពួកគាត់បាន។'],
   ['fix', 'You made a mistake', 'The interpreter needs to correct a mistake.', 'អ្នកបកប្រែសូមកែកំហុសមួយ។']
 ];
 /* question, choices, index of the right one, why */
@@ -2670,8 +2670,8 @@ V.job = () => head('Get job-ready', 'ត្រៀមខ្លួនធ្វើ�
     <p class="note" style="margin-top:10px">Checked December 23, 2026. National wages are from the <a href="https://www.bls.gov/ooh/media-and-communication/interpreters-and-translators.htm" target="_blank" rel="noopener">Bureau of Labor Statistics</a>. Fees and rules change, so open the links before you pay for anything.</p></section>`;
 V.rules = () => back('job', 'Job') + head('Rules of the job', 'ក្រមសីលធម៌អ្នកបកប្រែ')
   + `<ol class="rules">${RULES.map(([t, k, b]) => `<li><h2>${esc(t)}</h2><p class="k" lang="km">${esc(k)}</p><p>${esc(b)}</p></li>`).join('')}</ol>
-  <p class="sec note">Written in plain words from common U.S. medical interpreter ethics. Read the full version in the <a href="https://www.ncihc.org/ncihc-national-code-of-ethics" target="_blank" rel="noopener">National Code of Ethics (NCIHC)</a>.</p><div class="gap"></div><a class="btn main wide" href="#test">Take the practice test</a>`;
-V.lines = () => back('job', 'Job') + head('Lines to know by heart', 'ប្រយោគដែលត្រូវចាំ', 'Interpreters call themselves “the interpreter,” so nobody mixes up their words with the patient’s.')
+  <p class="sec note">Written in plain words from common U.S. interpreter ethics. Read the full codes: <a href="https://www.ncihc.org/ncihc-national-code-of-ethics" target="_blank" rel="noopener">NCIHC</a> for health care, and <a href="https://najit.org/" target="_blank" rel="noopener">NAJIT</a> for the courts. The court code is stricter. In a clinic you may flag a cultural mix-up; in a courtroom you interpret, and that is all.</p><div class="gap"></div><a class="btn main wide" href="#test">Take the practice test</a>`;
+V.lines = () => back('job', 'Job') + head('Lines to know by heart', 'ប្រយោគដែលត្រូវចាំ', 'Interpreters call themselves “the interpreter,” so nobody mixes up their words with the speaker’s.')
   + `<ul class="rules">${LINES.map(([id, when, en, k]) => `<li><p class="soft">${esc(when)}</p><h2>${esc(en)}</h2>${sayBlock('line-' + id, { target: en, long: true, rec: false })}<p class="k" lang="km" style="margin-top:10px">${esc(k)}</p></li>`).join('')}</ul>`;
 let quiz = store.get('kip-quiz', 'session') || { i: 0, pick: [] };
 const keepQuiz = () => store.set('kip-quiz', quiz, 'session');
@@ -2693,7 +2693,7 @@ V.sources = () => {
   const n = {}; WORDS.forEach(w => { n[w.src] = (n[w.src] || 0) + 1; });
   return back('today', 'Today') + head('Where the words came from', 'ប្រភពពាក្យ')
     + `<p>Claude, an AI, wrote this app. It is for practice, not for use during a real medical visit.</p>
-    <section class="sec"><h2>Khmer words</h2><p>${WORDS.length - n.D} of ${WORDS.length} Khmer words were found in printed or published Khmer. The other ${n.D} are drafts. A printed word can still be wrong for your patient, so ask an experienced interpreter when it matters.</p>
+    <section class="sec"><h2>Khmer words</h2><p>${WORDS.length - n.D} of ${WORDS.length} Khmer words were found in printed or published Khmer. The other ${n.D} are drafts. A printed word can still be wrong for the person in front of you, so ask an experienced interpreter when it matters.</p>
       <ul class="srcs">${Object.keys(SOURCES).map(k => `<li><a href="${esc(SOURCES[k].url)}" target="_blank" rel="noopener">${esc(SOURCES[k].name)}</a><br><span class="soft">${count(n[k], 'word')}</span></li>`).join('')}</ul></section>
     <section class="sec"><h2>Dictionary</h2><p>The dictionary comes from <a href="https://en.wiktionary.org/wiki/Category:Khmer_lemmas" target="_blank" rel="noopener">Wiktionary</a>, a free dictionary written by volunteers. We joined and shortened its entries on December 23, 2026. Nobody has checked them for this app. The dictionary text can be shared under the <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">Creative Commons BY-SA 4.0 license</a>${onClaude ? '' : ', and so can <a href="dictionary.json">our copy</a>'}.</p></section>
     <section class="sec"><h2>Everything else in Khmer</h2><p>The Khmer in the calls, the lines and the buttons is a draft that no person has checked yet. The Khmer in English letters is only a rough guide.</p></section>
