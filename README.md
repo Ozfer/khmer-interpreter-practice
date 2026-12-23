@@ -7,7 +7,7 @@ A free phone web app for Khmer speakers who want paid work as interpreters.
 - 768 words with English sound and a speech check: 271 medical, 245 court, 252 immigration,
   grouped into 26 topics
 - A Khmer–English dictionary with about 12,000 Khmer words, from Wiktionary
-- 5 practice medical calls
+- 11 practice calls: 5 medical, 3 court, 3 immigration
 - Rules of the job, a practice test, and steps to certification and paid work
 
 ## Help wanted
@@ -30,8 +30,9 @@ issue or a pull request at
 - **Careers advice.** How you actually got hired, what the tests were really like, which
   agencies are worth it, what you wish you had known. That is the part no handbook covers
   and it would help the people using this.
-- **More practice calls.** There are five, all medical. Court and immigration have none
-  yet, and now have the vocabulary to support them.
+- **More practice calls.** There are eleven. If you have interpreted a kind of call that
+  is not here — a 911 call, a school meeting, a workers’ compensation hearing, a hospital
+  discharge — write out how it went and it can become one.
 - **Anything else.** Bugs, wording, accessibility, translations of the app itself.
 
 You do not need to know how to code to help. An issue in plain English is enough.

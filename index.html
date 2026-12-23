@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Khmer interpreter practice</title>
-<meta name="description" content="Free practice for Khmer speakers who want paid work as interpreters: 768 medical, court and immigration words with sound and a speech check, a Khmer dictionary, practice calls, and steps to paid work.">
+<meta name="description" content="Free practice for Khmer speakers who want paid work as interpreters: 768 medical, court and immigration words with sound and a speech check, a Khmer dictionary, 11 practice calls, and steps to paid work.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#12479e">
 <link rel="canonical" href="https://ozfer.github.io/khmer-interpreter-practice/">
@@ -1179,7 +1179,7 @@ const WORD = Object.fromEntries(WORDS.map(w => [w.id, w]));
    A phrase ending in $ must match a whole word. */
 const CALLS = [
   {
-    id: 'chest', en: 'Chest pain in the emergency room', km: 'ឈឺទ្រូងនៅបន្ទប់សង្គ្រោះបន្ទាន់',
+    f: 'med', id: 'chest', en: 'Chest pain in the emergency room', km: 'ឈឺទ្រូងនៅបន្ទប់សង្គ្រោះបន្ទាន់',
     scene: 'You are on the phone with Dr. Miller and a 58-year-old man in the emergency room.',
     warm: ['chest-pain', 'nausea', 'high-blood-pressure', 'diabetes', 'ekg', 'heart-attack'],
     turns: [
@@ -1219,7 +1219,7 @@ const CALLS = [
     ]
   },
   {
-    id: 'diabetes', en: 'Diabetes checkup', km: 'ពិនិត្យជំងឺទឹកនោមផ្អែម',
+    f: 'med', id: 'diabetes', en: 'Diabetes checkup', km: 'ពិនិត្យជំងឺទឹកនោមផ្អែម',
     scene: 'You are at a clinic with a nurse practitioner and a 62-year-old woman who has diabetes.',
     warm: ['diabetes', 'blood-sugar', 'numbness', 'antibiotic', 'twice-a-day', 'allergic-reaction', 'coining'],
     turns: [
@@ -1258,7 +1258,7 @@ const CALLS = [
     ]
   },
   {
-    id: 'fever', en: 'A baby with a fever', km: 'កូនតូចគ្រុនក្តៅ',
+    f: 'med', id: 'fever', en: 'A baby with a fever', km: 'កូនតូចគ្រុនក្តៅ',
     scene: 'It is night. A mother calls the nurse phone line about her baby.',
     warm: ['fever', 'diarrhea', 'rash', 'seizure', 'emergency-room', 'ambulance'],
     turns: [
@@ -1296,7 +1296,7 @@ const CALLS = [
     ]
   },
   {
-    id: 'prenatal', en: 'Pregnancy checkup', km: 'ពិនិត្យផ្ទៃពោះ',
+    f: 'med', id: 'prenatal', en: 'Pregnancy checkup', km: 'ពិនិត្យផ្ទៃពោះ',
     scene: 'You are the interpreter on a video screen. A midwife is checking a woman who is seven months pregnant.',
     warm: ['midwife', 'blood-pressure', 'swelling', 'preeclampsia', 'urine-sample', 'blood-test'],
     turns: [
@@ -1330,7 +1330,7 @@ const CALLS = [
     ]
   },
   {
-    id: 'consent', en: 'Before surgery', km: 'មុនពេលវះកាត់',
+    f: 'med', id: 'consent', en: 'Before surgery', km: 'មុនពេលវះកាត់',
     scene: 'A surgeon is asking a 45-year-old man to sign a consent form. He makes donuts for a living.',
     warm: ['gallbladder', 'surgery', 'consent-form', 'bleeding', 'infection', 'on-an-empty-stomach'],
     turns: [
@@ -1365,6 +1365,243 @@ const CALLS = [
         'កុំញ៉ាំ ឬផឹកអ្វីទាំងអស់ ក្រោយម៉ោង ១២ យប់។ ពេលព្រឹក សូមលេបថ្នាំលើសឈាមរបស់អ្នក ជាមួយទឹកមួយក្អឹកតូច។',
         [['nothing to eat or drink', ['កុំញ៉ាំ', 'កុំផឹក', 'កុំបរិភោគ', 'ហាម']], ['after midnight', ['១២យប់', 'ដប់ពីរយប់', 'អធ្រាត្រ']], ['blood pressure pill in the morning', ['លើសឈាម', 'សម្ពាធឈាម']], ['one small sip', ['ក្អឹក']]],
         'Two rules that sound like opposites: no drinks, but one sip with the pill. Give both.']
+    ]
+  },
+  {
+    f: 'court', id: 'arraign', en: 'Arraignment for shoplifting', km: 'ការស្តាប់សេចក្តីចោទប្រកាន់',
+    scene: 'You are in a crowded courtroom. The judge is arraigning a 34-year-old man arrested at a supermarket. His public defender met him five minutes ago.',
+    warm: ['arraignment', 'charge', 'public-defender', 'not-guilty', 'released-on-recognizance', 'bench-warrant'],
+    turns: [
+      ['Judge', 'en', 'You are charged with petty theft, a misdemeanor. Do you understand the charge against you?',
+        'អ្នកត្រូវបានចោទប្រកាន់ពីបទលួចទ្រព្យតូចតាច ដែលជាបទល្មើសមជ្ឈិម។ តើអ្នកយល់ពីការចោទប្រកាន់នេះទេ?',
+        [['charged with theft', ['ចោទប្រកាន់', 'លួច']], ['a misdemeanor', ['មជ្ឈិម', 'បទល្មើសតូច']], ['do you understand', ['យល់']]],
+        'A charge is not a finding. Don’t soften it into “they think you stole,” and don’t harden it into “you stole.”'],
+      ['Defendant', 'km', 'បាទ ខ្ញុំយល់។ ប៉ុន្តែខ្ញុំមិនបានលួចទេ ខ្ញុំភ្លេចបង់ប្រាក់ ព្រោះកូនខ្ញុំយំ។',
+        'Yes, I understand. But I did not steal, I forgot to pay because my child was crying.',
+        [['he understands', ['understand']], ['did not steal', ['not steal', 'didnt steal', 'never steal']], ['forgot to pay', ['forgot', 'forget']], ['the child was crying', ['child', 'kid', 'baby', 'son', 'daughter']]],
+        'He gives a reason nobody asked for. Interpret it anyway. Deciding what helps him is not your job.'],
+      ['Judge', 'en', 'Do you have a lawyer, or would you like the court to appoint a public defender for you?',
+        'តើអ្នកមានមេធាវីទេ ឬតើអ្នកចង់ឱ្យតុលាការតែងតាំងមេធាវីសាធារណៈឱ្យអ្នក?',
+        [['do you have a lawyer', ['មេធាវី']], ['the court can appoint one', ['តែងតាំង', 'តុលាការ']], ['a public defender', ['សាធារណៈ', 'មេធាវីរដ្ឋ']]], ''],
+      ['Defendant', 'km', 'ខ្ញុំគ្មានលុយជួលមេធាវីទេ។ សូមតុលាការជួយខ្ញុំផង។',
+        'I have no money to hire a lawyer. Please, let the court help me.',
+        [['no money for a lawyer', ['no money', 'cannot afford', 'cant afford', 'afford', 'no lawyer']], ['asks the court for help', ['help', 'please']]], ''],
+      ['Judge', 'en', 'The public defender will represent you today. How do you plead: guilty, not guilty, or no contest?',
+        'មេធាវីសាធារណៈនឹងតំណាងឱ្យអ្នកនៅថ្ងៃនេះ។ តើអ្នកសារភាពយ៉ាងណា៖ មានទោស មិនមានទោស ឬមិនប្រកែក?',
+        [['will represent you today', ['តំណាង']], ['guilty', ['មានទោស']], ['not guilty', ['មិនមានទោស', 'គ្មានទោស']], ['no contest', ['មិនប្រកែក', 'មិនជំទាស់']]],
+        'Three choices, not two. “No contest” is its own plea and has to survive into Khmer.'],
+      ['Defendant', 'km', 'ខ្ញុំសូមប្រកាសថាមិនមានទោសទេ។',
+        'I plead not guilty.',
+        [['not guilty', ['not guilty']]],
+        'Two words carry the whole hearing. Say them exactly, and don’t add “he says.”'],
+      ['Judge', 'en', 'I am releasing you on your own recognizance. You must return on March the twelfth at eight thirty in the morning.',
+        'ខ្ញុំដោះលែងអ្នកដោយមិនបាច់បង់ប្រាក់ធានា។ អ្នកត្រូវតែមកវិញនៅថ្ងៃទី១២ ខែមីនា វេលាម៉ោង៨កន្លះព្រឹក។',
+        [['released without bail', ['ដោះលែង']], ['you must come back', ['មកវិញ', 'ត្រូវមក']], ['March the twelfth', ['12', 'មីនា']], ['eight thirty in the morning', ['8', 'កន្លះ', 'ព្រឹក']]],
+        'The date and the time are the whole point of the sentence. If you did not catch them, stop the court and ask.'],
+      ['Defendant', 'km', 'ថ្ងៃនោះខ្ញុំត្រូវធ្វើការ។ បើខ្ញុំមិនមក តើមានបញ្ហាអ្វីទេ?',
+        'I have to work that day. If I do not come, is there a problem?',
+        [['he has to work that day', ['work']], ['if he does not come', ['not come', 'dont come', 'miss']], ['is that a problem', ['problem', 'trouble', 'happen']]], ''],
+      ['Judge', 'en', 'If you fail to appear, I will issue a bench warrant and you can be arrested at work. Tell your lawyer now if that date does not work.',
+        'បើអ្នកមិនមកតាមការណាត់ ខ្ញុំនឹងចេញដីកាចាប់ខ្លួន ហើយអ្នកអាចត្រូវចាប់ខ្លួននៅកន្លែងធ្វើការ។ បើថ្ងៃនោះមិនស្រួល សូមប្រាប់មេធាវីរបស់អ្នកឥឡូវនេះ។',
+        [['if you fail to appear', ['មិនមក']], ['a bench warrant', ['ដីកា']], ['arrested at work', ['ចាប់ខ្លួន', 'កន្លែងធ្វើការ']], ['tell your lawyer now', ['មេធាវី', 'ឥឡូវ']]],
+        'A warning is not advice. Interpret the threat at full strength and don’t add a “don’t worry” of your own.']
+    ]
+  },
+  {
+    f: 'court', id: 'defender', en: 'Meeting the public defender', km: 'ជួបមេធាវីសាធារណៈ',
+    scene: 'You are in a small interview room at the courthouse with a public defender and her client, a 41-year-old green card holder charged with domestic battery.',
+    warm: ['defense-attorney', 'plea-bargain', 'conviction', 'domestic-violence', 'deportable', 'privilege'],
+    turns: [
+      ['Lawyer', 'en', 'Before we start: everything you say to me is confidential, and that includes the interpreter.',
+        'មុនពេលយើងចាប់ផ្តើម៖ អ្វីគ្រប់យ៉ាងដែលអ្នកប្រាប់ខ្ញុំ គឺជាការសម្ងាត់ ហើយអ្នកបកប្រែក៏ស្ថិតក្នុងការសម្ងាត់នោះដែរ។',
+        [['everything is confidential', ['សម្ងាត់']], ['that includes the interpreter', ['អ្នកបកប្រែ']]],
+        'This sentence is about you. Interpret it in the first person anyway, and keep your face still.'],
+      ['Client', 'km', 'ខ្ញុំខ្លាច។ បើខ្ញុំប្រាប់ការពិត តើគេនឹងបញ្ជូនខ្ញុំត្រឡប់ទៅស្រុកវិញទេ?',
+        'I am afraid. If I tell the truth, will they send me back to my country?',
+        [['he is afraid', ['afraid', 'scared', 'fear']], ['if he tells the truth', ['truth', 'honest']], ['will they send him back', ['send me back', 'deport', 'back to my country', 'send me home']]], ''],
+      ['Lawyer', 'en', 'That is exactly why we have to talk. A conviction for domestic battery can make you deportable, even with a green card.',
+        'នោះហើយជាមូលហេតុដែលយើងត្រូវនិយាយគ្នា។ ការផ្តន្ទាទោសពីបទហឹង្សាក្នុងគ្រួសារ អាចធ្វើឱ្យអ្នកត្រូវបណ្តេញចេញ ទោះបីអ្នកមានបណ្ណស្នាក់នៅអចិន្ត្រៃយ៍ក៏ដោយ។',
+        [['a conviction', ['ផ្តន្ទាទោស', 'កាត់ទោស']], ['domestic battery', ['ហឹង្សា', 'គ្រួសារ']], ['can make you deportable', ['បណ្តេញ']], ['even with a green card', ['បណ្ណស្នាក់នៅ', 'បណ្ណបៃតង']]],
+        '“Can” is not “will.” Keep the uncertainty exactly where she put it.'],
+      ['Client', 'km', 'ប៉ុន្តែព្រះរាជអាជ្ញាបានប្រាប់ខ្ញុំថា បើខ្ញុំសារភាពទោស ខ្ញុំអាចទៅផ្ទះវិញថ្ងៃនេះ។',
+        'But the prosecutor told me that if I plead guilty, I can go home today.',
+        [['the prosecutor told him', ['prosecutor', 'district attorney', 'da$']], ['if he pleads guilty', ['guilty', 'confess', 'admit']], ['he can go home today', ['go home', 'home']]],
+        'He may have the facts wrong. Interpret the word he used. Correcting him is not your role.'],
+      ['Lawyer', 'en', 'Going home today is not the same as being safe. That plea is a conviction, and immigration will see it for the rest of your life.',
+        'ការទៅផ្ទះវិញថ្ងៃនេះ មិនមែនមានន័យថាអ្នកមានសុវត្ថិភាពទេ។ ការសារភាពនោះគឺជាការផ្តន្ទាទោស ហើយផ្នែកអន្តោប្រវេសន៍នឹងឃើញវារហូតដល់អស់មួយជីវិតរបស់អ្នក។',
+        [['going home is not being safe', ['សុវត្ថិភាព']], ['that plea is a conviction', ['ផ្តន្ទាទោស', 'សារភាព']], ['immigration will see it', ['អន្តោប្រវេសន៍']], ['for the rest of your life', ['មួយជីវិត', 'រហូត']]], ''],
+      ['Client', 'km', 'ចុះបើខ្ញុំមិនសារភាព? ខ្ញុំត្រូវនៅក្នុងគុកប៉ុន្មានថ្ងៃ?',
+        'And if I do not plead guilty? How many days do I have to stay in jail?',
+        [['if he does not plead', ['not plead', 'dont plead', 'if i dont', 'if i do not']], ['how many days', ['how many day', 'how long']], ['in jail', ['jail', 'prison', 'custody', 'locked up']]], ''],
+      ['Lawyer', 'en', 'I can ask for a bond hearing tomorrow. I want to see the police report first, and I want an immigration lawyer to look at this before you decide anything.',
+        'ខ្ញុំអាចស្នើសុំសវនាការធានាខ្លួននៅថ្ងៃស្អែក។ ខ្ញុំចង់មើលរបាយការណ៍ប៉ូលិសជាមុនសិន ហើយខ្ញុំចង់ឱ្យមេធាវីអន្តោប្រវេសន៍មើលរឿងនេះ មុនពេលអ្នកសម្រេចចិត្តអ្វីមួយ។',
+        [['a bond hearing tomorrow', ['ធានាខ្លួន', 'ស្អែក']], ['see the police report first', ['របាយការណ៍', 'ប៉ូលិស']], ['an immigration lawyer should look', ['មេធាវី', 'អន្តោប្រវេសន៍']], ['before you decide anything', ['សម្រេចចិត្ត']]],
+        'Four steps in one breath. This is where parts get dropped. Take notes.'],
+      ['Client', 'km', 'អ្នកបកប្រែ សូមប្រាប់ខ្ញុំទៅ តើខ្ញុំគួរធ្វើយ៉ាងណា?',
+        'Interpreter, please tell me, what should I do?',
+        [['he is speaking to the interpreter', ['interpreter']], ['what should he do', ['what should i do', 'what do i do', 'what should']]],
+        'Interpret this to the lawyer, in the first person, word for word. Do not answer it. If he asks again, say in both languages that the interpreter cannot give advice.'],
+      ['Lawyer', 'en', 'The interpreter cannot advise you. That is my job, and my advice is: do not take that offer today.',
+        'អ្នកបកប្រែមិនអាចផ្តល់យោបល់ដល់អ្នកបានទេ។ នោះជាការងាររបស់ខ្ញុំ ហើយយោបល់របស់ខ្ញុំគឺ៖ កុំទទួលយកការផ្តល់ជូននោះនៅថ្ងៃនេះ។',
+        [['the interpreter cannot advise you', ['អ្នកបកប្រែ', 'យោបល់']], ['that is her job', ['ការងារ']], ['do not take that offer today', ['កុំទទួល', 'ថ្ងៃនេះ']]], '']
+    ]
+  },
+  {
+    f: 'court', id: 'testify', en: 'Taking the stand as a witness', km: 'ឡើងផ្តល់សក្ខីកម្ម',
+    scene: 'You are interpreting for a 62-year-old woman testifying as a witness in a car accident case. The defense attorney is cross-examining her.',
+    warm: ['swear-in', 'testimony', 'cross-examination', 'objection', 'the-record', 'repeat-the-question'],
+    turns: [
+      ['Clerk', 'en', 'Do you solemnly swear that the testimony you are about to give is the truth, the whole truth, and nothing but the truth?',
+        'តើអ្នកស្បថយ៉ាងម៉ឺងម៉ាត់ថា សក្ខីកម្មដែលអ្នកនឹងផ្តល់នេះ ជាការពិត ជាការពិតទាំងស្រុង ហើយគ្មានអ្វីក្រៅពីការពិតឡើយ?',
+        [['do you swear', ['ស្បថ']], ['the testimony you will give', ['សក្ខីកម្ម']], ['the whole truth', ['ការពិត']], ['nothing but the truth', ['គ្មានអ្វី', 'ក្រៅពី']]],
+        'Three phrases about truth, not one. Legal English repeats on purpose. Keep the repetition.'],
+      ['Witness', 'km', 'ចាស ខ្ញុំស្បថ។', 'Yes, I swear.',
+        [['yes, she swears', ['swear', 'i do', 'yes']]], ''],
+      ['Attorney', 'en', 'Ma’am, isn’t it true that you were looking at your phone when the accident happened?',
+        'លោកស្រី តើពិតទេថាអ្នកកំពុងមើលទូរស័ព្ទរបស់អ្នក នៅពេលដែលគ្រោះថ្នាក់នោះបានកើតឡើង?',
+        [['isn’t it true', ['ពិតទេ', 'មែនទេ']], ['looking at your phone', ['ទូរស័ព្ទ']], ['when the accident happened', ['គ្រោះថ្នាក់']]],
+        'A leading question is built to push. Interpret the push: keep “isn’t it true,” don’t flatten it to “were you.”'],
+      ['Witness', 'km', 'អត់ទេ! ខ្ញុំមិនបានមើលទូរស័ព្ទទេ។ ខ្ញុំ... ខ្ញុំចាំមិនបានច្បាស់ ប៉ុន្តែខ្ញុំដឹងថាខ្ញុំមិនបានមើលទេ។',
+        'No! I was not looking at my phone. I... I do not remember clearly, but I know I was not looking.',
+        [['no', ['no$']], ['was not looking at the phone', ['not looking', 'wasnt looking', 'did not look', 'didnt look']], ['does not remember clearly', ['remember', 'recall']], ['but knows she was not looking', ['know']]],
+        'She contradicts herself inside one answer. Interpret both halves, in her order. Tidying it up would destroy the testimony.'],
+      ['Attorney', 'en', 'So you do not remember. Yet you told the police officer the light was green. Which is it?',
+        'ដូច្នេះអ្នកចាំមិនបាន។ ប៉ុន្តែអ្នកបានប្រាប់មន្ត្រីប៉ូលិសថា ភ្លើងពណ៌បៃតង។ តើមួយណាទៅជាការពិត?',
+        [['so you do not remember', ['ចាំមិនបាន', 'មិនចាំ']], ['you told the police officer', ['ប៉ូលិស', 'ប្រាប់']], ['the light was green', ['ភ្លើង', 'បៃតង']], ['which is it', ['មួយណា']]], ''],
+      ['Witness', 'km', 'សូមមេត្តានិយាយម្តងទៀតបានទេ? ខ្ញុំមិនយល់សំណួរទេ។',
+        'Could you please say that again? I do not understand the question.',
+        [['please say it again', ['again', 'repeat']], ['she does not understand the question', ['understand', 'question']]],
+        'She is asking, not you. Don’t answer for her and don’t repeat the question yourself: interpret her request and let the attorney repeat it.'],
+      ['Other lawyer', 'en', 'Objection, Your Honor. Counsel is badgering the witness.',
+        'ជំទាស់ លោកចៅក្រម។ មេធាវីកំពុងបៀតបៀនសាក្សី។',
+        [['objection', ['ជំទាស់']], ['Your Honor', ['ចៅក្រម']], ['counsel is badgering the witness', ['មេធាវី', 'សាក្សី', 'បៀតបៀន']]],
+        'Objections are spoken to the judge, not the witness. Interpret them anyway. She is entitled to hear everything said in the room.'],
+      ['Judge', 'en', 'Overruled. The witness may answer. Madam Interpreter, please interpret my words as well.',
+        'ច្រានចោល។ សាក្សីអាចឆ្លើយបាន។ លោកស្រីអ្នកបកប្រែ សូមបកប្រែពាក្យរបស់ខ្ញុំផងដែរ។',
+        [['overruled', ['ច្រានចោល']], ['the witness may answer', ['សាក្សី', 'ឆ្លើយ']], ['interpret my words too', ['បកប្រែ']]],
+        'Everything on the record gets interpreted, rulings included, and this instruction included.'],
+      ['Witness', 'km', 'ភ្លើងពណ៌បៃតងសម្រាប់ខ្ញុំ។ ខ្ញុំចាំរឿងនោះច្បាស់ណាស់។ អ្វីដែលខ្ញុំចាំមិនបាន គឺអ្វីដែលកើតឡើងបន្ទាប់ពីនោះ។',
+        'The light was green for me. I remember that clearly. What I do not remember is what happened after that.',
+        [['the light was green for her', ['green']], ['she remembers that clearly', ['remember', 'clear']], ['what she does not remember is afterwards', ['after', 'next']]],
+        'The distinction she draws is the answer. If “for me” or “after that” drops, her testimony changes meaning.']
+    ]
+  },
+  {
+    f: 'imm', id: 'asylum', en: 'Credible fear interview', km: 'សម្ភាសន៍ការភ័យខ្លាចគួរឱ្យជឿ',
+    scene: 'You are on the phone with an asylum officer and a 29-year-old man in a detention center. The interview is being recorded.',
+    warm: ['credible-fear', 'asylum-officer', 'persecution', 'political-opinion', 'well-founded-fear', 'declaration'],
+    turns: [
+      ['Officer', 'en', 'This interview is being recorded. If you do not understand a question, tell me, not the interpreter.',
+        'សម្ភាសន៍នេះកំពុងត្រូវបានថតទុក។ បើអ្នកមិនយល់សំណួរណាមួយ សូមប្រាប់ខ្ញុំ មិនមែនប្រាប់អ្នកបកប្រែទេ។',
+        [['the interview is recorded', ['ថត']], ['if you do not understand, tell me', ['មិនយល់', 'ប្រាប់ខ្ញុំ']], ['not the interpreter', ['អ្នកបកប្រែ']]], ''],
+      ['Man', 'km', 'ខ្ញុំយល់។ ប៉ុន្តែខ្ញុំអស់កម្លាំងណាស់ ខ្ញុំមិនបានដេកពីរយប់ហើយ។',
+        'I understand. But I am very tired, I have not slept for two nights.',
+        [['he understands', ['understand']], ['very tired', ['tired', 'exhaust']], ['has not slept for two nights', ['two night', 'not slept', 'havent slept', 'no sleep']]],
+        'Tiredness belongs on the record. An officer who hears it can offer a break. An interpreter who swallows it takes that away.'],
+      ['Officer', 'en', 'Noted. Why are you afraid to return to Cambodia?',
+        'បានកត់ត្រាទុកហើយ។ ហេតុអ្វីបានជាអ្នកខ្លាចត្រឡប់ទៅកម្ពុជាវិញ?',
+        [['noted', ['កត់ត្រា']], ['why are you afraid', ['ខ្លាច', 'ហេតុអ្វី']], ['to return to Cambodia', ['ត្រឡប់', 'កម្ពុជា']]], ''],
+      ['Man', 'km', 'ខ្ញុំបានចូលរួមការតវ៉ាប្រឆាំងនឹងការរឹបអូសដីធ្លី។ ប៉ូលិសបានមកផ្ទះខ្ញុំពីរដង។ លើកទីពីរ ពួកគេបានវាយបងប្រុសខ្ញុំ។',
+        'I took part in a protest against a land grab. The police came to my house twice. The second time, they beat my older brother.',
+        [['he joined a protest', ['protest', 'demonstration', 'rally', 'march']], ['against a land grab', ['land']], ['the police came twice', ['twice', 'two time', 'second time']], ['they beat his older brother', ['beat', 'hit', 'brother']]],
+        '“Older brother” is one word in Khmer and two in English. Keep the age. In a family claim it can matter.'],
+      ['Officer', 'en', 'Were you personally harmed, or threatened with harm?',
+        'តើអ្នកផ្ទាល់ត្រូវបានធ្វើបាប ឬត្រូវបានគំរាមកំហែងថានឹងធ្វើបាបទេ?',
+        [['were you personally harmed', ['ផ្ទាល់', 'ធ្វើបាប']], ['or threatened with harm', ['គំរាម']]],
+        '“Personally” is the hinge of the whole question. Don’t drop it.'],
+      ['Man', 'km', 'ពួកគេមិនបានវាយខ្ញុំទេ ប៉ុន្តែពួកគេបាននិយាយថា លើកក្រោយពួកគេនឹងមិនមកដោយដៃទទេទេ។',
+        'They did not beat me, but they said that next time they would not come empty-handed.',
+        [['they did not beat him', ['not beat', 'didnt beat', 'did not hit']], ['but they said', ['said', 'told']], ['next time', ['next time']], ['they would not come empty-handed', ['empty hand', 'empty']]],
+        'That last phrase is a threat dressed as an idiom. Give it in English as a threat, and if you need to, say on the record that the interpreter notes a Khmer expression.'],
+      ['Officer', 'en', 'Do you believe the government would protect you if you reported this?',
+        'តើអ្នកជឿថារដ្ឋាភិបាលនឹងការពារអ្នកទេ បើអ្នករាយការណ៍រឿងនេះ?',
+        [['do you believe', ['ជឿ']], ['the government would protect you', ['រដ្ឋាភិបាល', 'ការពារ']], ['if you reported it', ['រាយការណ៍']]], ''],
+      ['Man', 'km', 'ប៉ូលិសនោះឯងជាអ្នកមកផ្ទះខ្ញុំ។ តើខ្ញុំត្រូវទៅរាយការណ៍ទៅអ្នកណា?',
+        'It was the police themselves who came to my house. Who am I supposed to report to?',
+        [['it was the police themselves', ['police']], ['who came to his house', ['my house', 'house']], ['who is he supposed to report to', ['report', 'who']]],
+        'A rhetorical question is still a question. Interpret it as one; don’t turn it into a statement.'],
+      ['Officer', 'en', 'Thank you. I am going to read back what I have written, and you will tell me if anything is wrong.',
+        'អរគុណ។ ខ្ញុំនឹងអានឡើងវិញនូវអ្វីដែលខ្ញុំបានសរសេរ ហើយអ្នកនឹងប្រាប់ខ្ញុំ បើមានអ្វីខុស។',
+        [['he will read back what he wrote', ['អាន', 'សរសេរ']], ['you will tell me if anything is wrong', ['ខុស', 'ប្រាប់']]],
+        'The read-back is where errors get fixed. Interpret it slowly and completely, however long it takes.']
+    ]
+  },
+  {
+    f: 'imm', id: 'natz', en: 'Citizenship interview', km: 'សម្ភាសន៍សញ្ជាតិ',
+    scene: 'You are at a USCIS office with an officer and a 71-year-old woman who has held a green card for 22 years. She qualifies for the 65/20 exception, so her civics test will be in Khmer.',
+    warm: ['n-400', '65-20-exception', 'civics-test', 'good-moral-character', 'continuous-residence', 'oath-of-allegiance'],
+    turns: [
+      ['Officer', 'en', 'Please raise your right hand. Do you swear that everything you say today will be the truth?',
+        'សូមលើកដៃស្តាំរបស់អ្នក។ តើអ្នកស្បថថា អ្វីគ្រប់យ៉ាងដែលអ្នកនិយាយនៅថ្ងៃនេះ នឹងជាការពិតទេ?',
+        [['raise your right hand', ['លើកដៃ', 'ស្តាំ']], ['do you swear', ['ស្បថ']], ['everything will be the truth', ['ការពិត']]], ''],
+      ['Woman', 'km', 'ចាស ខ្ញុំស្បថ។ ដៃស្តាំខ្ញុំឈឺ ប៉ុន្តែខ្ញុំនឹងព្យាយាម។',
+        'Yes, I swear. My right hand hurts, but I will try.',
+        [['yes, she swears', ['swear', 'i do', 'yes']], ['her right hand hurts', ['hand', 'hurt', 'pain', 'sore']], ['but she will try', ['try']]], ''],
+      ['Officer', 'en', 'Because you are over sixty-five and have been a resident for more than twenty years, you may take the civics test in Khmer today.',
+        'ដោយសារអ្នកមានអាយុលើសហុកសិបប្រាំឆ្នាំ ហើយបានជាអ្នកស្នាក់នៅអចិន្ត្រៃយ៍ជាងម្ភៃឆ្នាំ អ្នកអាចធ្វើតេស្តពលរដ្ឋវិជ្ជាជាភាសាខ្មែរនៅថ្ងៃនេះ។',
+        [['over sixty-five', ['65', 'ហុកសិបប្រាំ']], ['a resident more than twenty years', ['20', 'ម្ភៃ', 'ស្នាក់នៅ']], ['the civics test in Khmer', ['តេស្ត', 'ខ្មែរ']]],
+        'This is the 65/20 exception. Both numbers have to land, and so does “in Khmer” — it is the reason you are in the room.'],
+      ['Woman', 'km', 'អរគុណច្រើន។ ខ្ញុំបានរៀនសំណួរទាំងនោះជាភាសាខ្មែរអស់មួយឆ្នាំហើយ។',
+        'Thank you very much. I have been studying those questions in Khmer for a year.',
+        [['thank you', ['thank']], ['she studied the questions in Khmer', ['stud', 'learn', 'khmer']], ['for a year', ['year']]], ''],
+      ['Officer', 'en', 'Have you ever been arrested, cited, or detained by any law enforcement officer, for any reason?',
+        'តើអ្នកធ្លាប់ត្រូវបានចាប់ខ្លួន ត្រូវបានផ្តន្ទាពិន័យ ឬត្រូវបានឃុំខ្លួនដោយមន្ត្រីអនុវត្តច្បាប់ណាមួយ ដោយមូលហេតុអ្វីក៏ដោយ ដែរឬទេ?',
+        [['ever been arrested', ['ចាប់ខ្លួន', 'ធ្លាប់']], ['cited', ['ពិន័យ']], ['or detained', ['ឃុំ']], ['by any law enforcement officer', ['មន្ត្រី', 'ច្បាប់']], ['for any reason', ['មូលហេតុ', 'អ្វីក៏ដោយ']]],
+        'Five hooks in one sentence. This is the question people answer “no” to and lose the case on. Give every word.'],
+      ['Woman', 'km', 'អត់ទេ... អូ រង់ចាំមួយភ្លែត។ កាលពីដប់ឆ្នាំមុន ប៉ូលិសបានឱ្យខ្ញុំសំបុត្រពិន័យ ព្រោះខ្ញុំឆ្លងកាត់ផ្លូវខុសកន្លែង។ តើរឿងនោះរាប់ទេ?',
+        'No... oh, wait a moment. Ten years ago a police officer gave me a ticket because I crossed the road in the wrong place. Does that count?',
+        [['no, then she corrects herself', ['wait', 'oh$', 'actually', 'hold on']], ['ten years ago', ['ten year']], ['a ticket from a police officer', ['ticket', 'citation', 'fine', 'police']], ['for crossing the road wrongly', ['cross', 'jaywalk', 'road', 'street']], ['does that count', ['count']]],
+        'She corrects herself mid-answer. Interpret the “no,” then the correction. Don’t deliver only the tidy final version.'],
+      ['Officer', 'en', 'Yes, it counts. A citation is not a crime, but you must disclose it. Did you pay the fine?',
+        'បាទ វារាប់។ សំបុត្រពិន័យមិនមែនជាបទឧក្រិដ្ឋទេ ប៉ុន្តែអ្នកត្រូវតែប្រាប់ពីវា។ តើអ្នកបានបង់ប្រាក់ពិន័យនោះទេ?',
+        [['yes, it counts', ['រាប់']], ['a citation is not a crime', ['ឧក្រិដ្ឋ', 'មិនមែន']], ['but you must disclose it', ['ត្រូវតែប្រាប់', 'ប្រាប់']], ['did you pay the fine', ['បង់', 'ពិន័យ']]],
+        'Two facts that sound opposite: it is not a crime, and you must tell us. Both go across.'],
+      ['Woman', 'km', 'បានបង់ហើយ ចាស។ កូនស្រីខ្ញុំបានបង់ជូនខ្ញុំនៅថ្ងៃនោះតែម្តង។',
+        'Yes, it was paid. My daughter paid it for me that same day.',
+        [['yes, it was paid', ['paid', 'pay']], ['her daughter paid it', ['daughter']], ['that same day', ['same day', 'that day']]], ''],
+      ['Officer', 'en', 'Good. Now I will ask you six civics questions in Khmer. You need four correct. Ready?',
+        'ល្អ។ ឥឡូវនេះខ្ញុំនឹងសួរអ្នកនូវសំណួរពលរដ្ឋវិជ្ជាចំនួនប្រាំមួយ ជាភាសាខ្មែរ។ អ្នកត្រូវឆ្លើយត្រូវបួន។ តើអ្នករួចរាល់ហើយឬនៅ?',
+        [['six questions', ['6', 'ប្រាំមួយ']], ['in Khmer', ['ខ្មែរ']], ['you need four correct', ['4', 'បួន']], ['ready', ['រួច']]],
+        'Six and four. Numbers in a test are never background detail.']
+    ]
+  },
+  {
+    f: 'imm', id: 'master', en: 'Master calendar hearing', km: 'សវនាការប្រតិទិនមេ',
+    scene: 'You are in immigration court. The judge has forty cases on the docket this morning and about four minutes for this one. The respondent is 23 and has no lawyer.',
+    warm: ['master-calendar-hearing', 'respondent', 'notice-to-appear', 'pleadings', 'continuance-request', 'immigration-judge'],
+    turns: [
+      ['Judge', 'en', 'This is a master calendar hearing. Sir, do you have a lawyer today?',
+        'នេះគឺជាសវនាការប្រតិទិនមេ។ លោក តើថ្ងៃនេះលោកមានមេធាវីទេ?',
+        [['this is a master calendar hearing', ['ប្រតិទិន', 'សវនាការ']], ['do you have a lawyer today', ['មេធាវី', 'ថ្ងៃនេះ']]], ''],
+      ['Man', 'km', 'អត់ទេលោកចៅក្រម។ ខ្ញុំបានទូរស័ព្ទទៅការិយាល័យបី ប៉ុន្តែគេថាថ្លៃពេកសម្រាប់ខ្ញុំ។',
+        'No, Your Honor. I called three offices, but they said it was too expensive for me.',
+        [['no, Your Honor', ['your honor', 'no$']], ['he called three offices', ['three', 'call']], ['too expensive for him', ['expensive', 'afford', 'cost']]], ''],
+      ['Judge', 'en', 'I will give you one continuance to find counsel. One. Do you understand that if you come back without a lawyer, we go forward anyway?',
+        'ខ្ញុំនឹងផ្តល់ឱ្យលោកនូវការពន្យារពេលមួយដង ដើម្បីរកមេធាវី។ តែមួយដងប៉ុណ្ណោះ។ តើលោកយល់ទេថា បើលោកត្រឡប់មកវិញដោយគ្មានមេធាវី យើងនឹងដំណើរការតទៅមុខទោះជាយ៉ាងណាក៏ដោយ?',
+        [['one continuance', ['ពន្យារពេល']], ['to find a lawyer', ['មេធាវី']], ['only one', ['តែមួយ', 'ប៉ុណ្ណោះ']], ['without a lawyer we go forward anyway', ['គ្មានមេធាវី', 'តទៅមុខ', 'ដំណើរការ']]],
+        'The judge says “One” twice on purpose. Repeat the emphasis; don’t smooth it into a single mention.'],
+      ['Man', 'km', 'បាទ ខ្ញុំយល់។ ចុះបើខ្ញុំរកមេធាវីមិនបាន តើខ្ញុំអាចនិយាយដោយខ្លួនឯងបានទេ?',
+        'Yes, I understand. And if I cannot find a lawyer, can I speak for myself?',
+        [['he understands', ['understand']], ['if he cannot find a lawyer', ['cannot find', 'cant find', 'not find', 'no lawyer']], ['can he speak for himself', ['myself', 'my own', 'represent']]], ''],
+      ['Judge', 'en', 'You can, but I strongly advise against it. Now, have you received the Notice to Appear, and do you admit or deny the allegations in it?',
+        'លោកអាចធ្វើបាន ប៉ុន្តែខ្ញុំសូមណែនាំយ៉ាងមុតមាំកុំឱ្យធ្វើបែបនោះ។ ឥឡូវនេះ តើលោកបានទទួលដីកាកោះហៅទេ ហើយតើលោកទទួលស្គាល់ ឬបដិសេធចំពោះការចោទប្រកាន់ក្នុងនោះ?',
+        [['you can, but he advises against it', ['ណែនាំ', 'កុំ']], ['have you received the Notice to Appear', ['ដីកាកោះហៅ', 'ទទួល']], ['do you admit or deny', ['ទទួលស្គាល់', 'បដិសេធ']], ['the allegations in it', ['ចោទប្រកាន់']]],
+        '“Admit or deny” is a legal pair, not a question about feelings. Keep both halves, in that order.'],
+      ['Man', 'km', 'ខ្ញុំមិនយល់ទេ។ តើ «ការចោទប្រកាន់» មានន័យយ៉ាងណា?',
+        'I do not understand. What does “the allegations” mean?',
+        [['he does not understand', ['not understand', 'dont understand']], ['what do the allegations mean', ['allegation', 'mean']]],
+        'He is asking the judge, not you. Interpret the question and let the judge explain. An interpreter who explains has stopped interpreting.'],
+      ['Judge', 'en', 'The allegations are the facts the government says are true about you: your name, your country, and how you entered. Counsel, read them, please.',
+        'ការចោទប្រកាន់គឺជាអង្គហេតុដែលរដ្ឋាភិបាលនិយាយថាជាការពិតអំពីលោក៖ ឈ្មោះរបស់លោក ប្រទេសរបស់លោក និងរបៀបដែលលោកបានចូលមក។ លោកមេធាវី សូមអានពួកវា។',
+        [['the facts the government says are true', ['អង្គហេតុ', 'រដ្ឋាភិបាល']], ['your name', ['ឈ្មោះ']], ['your country', ['ប្រទេស']], ['how you entered', ['ចូលមក', 'របៀប']], ['counsel, read them', ['អាន']]], ''],
+      ['Man', 'km', 'ឈ្មោះខ្ញុំត្រូវហើយ ប៉ុន្តែកាលបរិច្ឆេទខុស។ ខ្ញុំចូលមកនៅខែកក្កដា មិនមែនខែមិថុនាទេ។',
+        'My name is right, but the date is wrong. I came in July, not June.',
+        [['his name is right', ['name']], ['but the date is wrong', ['date', 'wrong']], ['he came in July', ['july']], ['not June', ['june']]],
+        'Two months that sound nothing alike in Khmer and nearly alike in English. Slow down and say both.'],
+      ['Judge', 'en', 'Then you deny that allegation. The government will have to prove the date. I am setting your individual hearing for October the ninth.',
+        'ដូច្នេះលោកបដិសេធការចោទប្រកាន់នោះ។ រដ្ឋាភិបាលនឹងត្រូវបង្ហាញភស្តុតាងអំពីកាលបរិច្ឆេទនោះ។ ខ្ញុំកំណត់សវនាការផ្ទាល់ខ្លួនរបស់លោកនៅថ្ងៃទី៩ ខែតុលា។',
+        [['so you deny that allegation', ['បដិសេធ']], ['the government must prove the date', ['ភស្តុតាង', 'កាលបរិច្ឆេទ']], ['your individual hearing', ['សវនាការ', 'ផ្ទាល់ខ្លួន']], ['October the ninth', ['9', 'តុលា']]],
+        'He leaves with one thing: a date. Make sure it arrives.']
     ]
   }
 ].map(c => ({ ...c, turns: c.turns.map(t => ({ who: t[0], lang: t[1], x: t[2], m: t[3], pts: t[4], tip: t[5] })) }));
@@ -2181,7 +2418,10 @@ const linkRow = (to, t, k, sub) => `<li><a class="item" href="#${to}"><b>${esc(t
 
 /* ---------- Pages ---------- */
 const V = {};
-const nextCall = () => CALLS.find(c => !S.calls[c.id]) || CALLS.slice().sort((a, b) => S.calls[a.id].best / S.calls[a.id].total - S.calls[b.id].best / S.calls[b.id].total)[0];
+const nextCall = () => {
+  const mine = CALLS.filter(c => c.f === S.field), list = mine.length ? mine : CALLS;
+  return list.find(c => !S.calls[c.id]) || list.slice().sort((a, b) => S.calls[a.id].best / S.calls[a.id].total - S.calls[b.id].best / S.calls[b.id].total)[0];
+};
 function bestLine(c) { const r = S.calls[c.id]; return r ? `Best: ${r.best} of ${r.total} parts` : `${c.turns.length} turns, about ${Math.round(c.turns.length * 0.7)} minutes`; }
 
 /* Safari on an iPhone clears a site's saved progress after 7 days without a visit, but not a Home Screen app's */
@@ -2365,8 +2605,8 @@ function runDone() {
 let talk = store.get('kip-talk', 'session');
 const keepTalk = () => store.set('kip-talk', talk, 'session');
 V.calls = () => head('Practice calls', 'ហាត់បកប្រែការសន្ទនា', 'Hear one person, then say it in the other language. The app lists what must not get lost.')
-  + `<ul class="list">${CALLS.map(c => linkRow('call-' + c.id, c.en, c.km, bestLine(c))).join('')}</ul>
-  <p class="sec note">All five calls are medical. The Khmer in them is a draft. If a line sounds wrong to you, trust yourself.</p>`;
+  + Object.keys(FIELDS).map(f => `<section class="sec"><h2>${FIELDS[f].en} <span class="k" lang="km" style="font-weight:400">${esc(FIELDS[f].km)}</span></h2><ul class="list" style="margin-top:10px">${CALLS.filter(c => c.f === f).map(c => linkRow('call-' + c.id, c.en, c.km, bestLine(c))).join('')}</ul></section>`).join('')
+  + `<p class="sec note">The Khmer in these calls is a draft. If a line sounds wrong to you, trust yourself.</p>`;
 V.call = id => {
   const c = CALL[id]; if (!c) return V.calls();
   if (!talk || talk.id !== id) return back('calls', 'Calls') + head(c.en, c.km) + `<p style="font-size:19px">${esc(c.scene)}</p>
