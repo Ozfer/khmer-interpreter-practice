@@ -1617,9 +1617,11 @@ V.word = id => {
 /* ---------- Dictionary ----------
    dictionary.json: about 12,000 Khmer words from Wiktionary, fetched the first time someone needs them */
 const Book = { data: null, wait: null, bad: false };
+/* Phone connections drop, so ask twice more before saying it failed */
+const getBook = left => fetch('dictionary.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { if (!left) throw e; return new Promise(go => setTimeout(go, 900)).then(() => getBook(left - 1)); });
 function openBook(then) {
   if (Book.data || Book.bad) return;
-  Book.wait = Book.wait || fetch('dictionary.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => { Book.data = makeBook(d.filter(Array.isArray)); }).catch(() => { Book.bad = true; });
+  Book.wait = Book.wait || getBook(2).then(d => { Book.data = makeBook(d.filter(Array.isArray)); }).catch(() => { Book.bad = true; });
   Book.wait.then(() => {
     Book.wait = null;
     const at = route().name;
