@@ -1626,43 +1626,93 @@ const LINES = [
   ['fix', 'You made a mistake', 'The interpreter needs to correct a mistake.', 'អ្នកបកប្រែសូមកែកំហុសមួយ។']
 ];
 /* question, choices, index of the right one, why */
+/* Each question ends with the field it belongs to, so the test can follow the
+   field you are practicing. Ethics look different in a clinic and a courtroom. */
 const QUIZ = [
   ['The patient tells you in Khmer: “Don’t tell the doctor, but I stopped my pills.” What do you do?',
     ['Keep the secret, because it is private', 'Interpret it, like everything else said in the session', 'Tell the doctor after the patient leaves', 'Tell the patient to start the pills again'], 1,
-    'Everything said in the session gets interpreted. That is why your opening line says so before anyone starts talking.'],
+    'Everything said in the session gets interpreted. That is why your opening line says so before anyone starts talking.', 'med'],
   ['The doctor uses a word you don’t know. What do you do?',
     ['Guess from the rest of the sentence', 'Skip it and keep the call moving', 'Say it in English and hope the patient knows it', 'Stop and ask the doctor what it means'], 3,
-    'Asking takes ten seconds. A wrong guess can hurt someone. Use the line: “The interpreter would like to check what that word means.”'],
+    'Asking takes ten seconds. A wrong guess can hurt someone. Use the line: “The interpreter would like to check what that word means.”', 'med'],
   ['The patient says in Khmer that her chest hurts. Which English is right?',
     ['“My chest hurts.”', '“She says her chest hurts.”', '“The patient reports chest pain.”', '“She may be having a heart attack.”'], 0,
-    'Speak as the patient, in the first person, and don’t add a diagnosis.'],
+    'Speak as the patient, in the first person, and don’t add a diagnosis.', 'med'],
   ['The patient asks you, “Should I have the surgery?” What do you do?',
     ['Say yes, because the doctor recommended it', 'Say you are not allowed to talk to patients', 'Interpret the question so the doctor can answer it', 'Tell the patient what you would do'], 2,
-    'The question goes to the doctor. Even kind advice from you takes the choice away from the patient.'],
+    'The question goes to the doctor. Even kind advice from you takes the choice away from the patient.', 'med'],
   ['The doctor has been talking for two minutes without stopping. What do you do?',
     ['Politely ask for a pause, then interpret', 'Wait, then give a short summary', 'Interpret only the important parts', 'Ask the patient if they understood the English'], 0,
-    'Nobody can hold two minutes of talk in memory. A summary leaves things out, so ask for a pause early.'],
+    'Nobody can hold two minutes of talk in memory. A summary leaves things out, so ask for a pause early.', 'med'],
   ['You said “fifteen milligrams,” but the doctor said “fifty.” The patient hasn’t noticed. What do you do?',
     ['Fix it after the visit', 'Correct it right away, out loud, to both people', 'Say nothing, because the bottle will have the right number', 'Send the doctor a message later'], 1,
-    'Correct mistakes at once and openly: “The interpreter needs to correct a mistake.” Good interpreters do this often.'],
+    'Correct mistakes at once and openly: “The interpreter needs to correct a mistake.” Good interpreters do this often.', 'med'],
   ['Your cousin asks why you were at the clinic with their neighbor. What do you say?',
     ['Only that it was nothing serious', 'The reason, if they promise not to tell', 'That the neighbor is sick, but not with what', '“I can’t talk about my work.”'], 3,
-    'Even saying that someone was there breaks their privacy. In a small community, this rule is what makes people trust you.'],
+    'Even saying that someone was there breaks their privacy. In a small community, this rule is what makes people trust you.', 'med'],
   ['The patient is angry and swears at the doctor. What do you do?',
     ['Leave the swear words out to keep the peace', 'Say, “The patient is upset.”', 'Interpret the words with the same strength', 'Ask the patient to be polite'], 2,
-    'The doctor has a right to know how the patient feels. Softening it is changing it.'],
+    'The doctor has a right to know how the patient feels. Softening it is changing it.', 'med'],
   ['The patient’s son whispers, “Don’t say the word cancer to my father.” What do you do?',
     ['Tell the doctor what the son asked, and interpret what the doctor decides to say', 'Use a softer word and don’t mention it', 'Promise the son and skip that word', 'Tell the father before the doctor comes in'], 0,
-    'It is a family and medical decision, not yours. Make sure the doctor knows about the request, then stay accurate.'],
+    'It is a family and medical decision, not yours. Make sure the doctor knows about the request, then stay accurate.', 'med'],
   ['You take a call and the patient is your aunt. What do you do?',
     ['Take it, because she trusts you', 'Take it, but don’t say you are related', 'Tell the agency and ask for another interpreter', 'Take it, but speak less'], 2,
-    'You can’t stay neutral with family, and she may hide things because it’s you.'],
+    'You can’t stay neutral with family, and she may hide things because it’s you.', 'med'],
   ['The nurse hands you a form, says “Please explain this to her,” and starts to leave. What do you do?',
     ['Explain it as well as you can', 'Ask the nurse to stay and explain while you interpret', 'Tell the patient to sign it', 'Fill it out for the patient'], 1,
-    'Explaining care is the nurse’s job. Yours is to carry the words between them.'],
+    'Explaining care is the nurse’s job. Yours is to carry the words between them.', 'med'],
   ['The patient keeps nodding and saying “បាទ, បាទ,” but you think he doesn’t understand. What do you do?',
     ['Explain it again in your own words', 'Nothing, because he said yes', 'Ask him about it after the visit', 'Tell the doctor there may be a misunderstanding'], 3,
-    'បាទ can mean “I hear you,” not “I agree.” Tell the doctor what you see and let the doctor check.']
+    'បាទ can mean “I hear you,” not “I agree.” Tell the doctor what you see and let the doctor check.', 'med'],
+  ['The defendant’s mother stops you in the hallway and asks what will happen to her son.',
+    ['Tell her you can’t discuss the case, and point her to the lawyer', 'Give her your honest opinion', 'Explain what the sentence is likely to be', 'Ask the judge to come and tell her'], 0,
+    'You are not a party and not an advisor. Outside the courtroom you say nothing about the case. Point her at the lawyer and walk away.', 'court'],
+  ['You said “fifteen years” but the judge said “fifty.” The hearing has moved on. What do you do?',
+    ['Get the next part right and let it go', 'Wait for the recess and tell the lawyer quietly', 'Say “the interpreter needs to correct the record” and give the right number', 'Say nothing, the recording will show it'], 2,
+    'Out loud, on the record, now. A sentence length is the whole hearing. Correcting yourself costs you nothing; hiding it can cost someone years.', 'court'],
+  ['The witness answers with a Khmer proverb that has no English twin. What do you do?',
+    ['Use the nearest English proverb', 'Give the meaning and tell the court it was a Khmer expression', 'Skip it, a proverb is not evidence', 'Ask the witness to say it a different way'], 1,
+    'Give the meaning and say on the record that the interpreter is rendering an expression. Swapping in an English proverb puts words in the witness’s mouth.', 'court'],
+  ['A lawyer turns to you and says, “Ask him where he was that night.” What do you do?',
+    ['Ask the witness: “Where were you that night?”', 'Ask the judge how to handle it', 'Tell the lawyer to speak to the witness directly', 'Interpret exactly what was said, “ask him” and all'], 3,
+    'You interpret what was said, in the first person. How the lawyers speak is for the judge to correct, not you. Your job is not to tidy the courtroom.', 'court'],
+  ['You know the defendant a little. He bought a car from your cousin last year. What do you do?',
+    ['Carry on, you barely know him', 'Tell the court before the hearing starts and let the judge decide', 'Mention it to the defence lawyer only', 'Leave quietly and let them find someone else'], 1,
+    'Say it on the record and let the judge rule. A conflict you disclosed is a small thing. A conflict they find out about later can undo the hearing.', 'court'],
+  ['The judge has been speaking for two minutes without a pause. What do you do?',
+    ['Say “the interpreter requests a pause” and ask for shorter pieces', 'Interpret as much as you can remember', 'Give the main points', 'Take notes and interpret it all at the end'], 0,
+    'Ask, out loud, on the record. Summarising is not interpreting, and nobody holds two minutes of legal English exactly.', 'court'],
+  ['During a break the defendant asks you what “probation” means.',
+    ['Explain it, it is only a word', 'Look it up on your phone and read it to him', 'Give a short definition and say you are not a lawyer', 'Tell him to ask his lawyer, and offer to interpret the question'], 3,
+    'Explaining a legal term is legal advice, however short. Interpret his question to the lawyer and interpret the answer back.', 'court'],
+  ['Halfway through a hearing you realise the legal vocabulary is beyond you. What do you do?',
+    ['Keep going and do your best', 'Guess from context and keep the hearing moving', 'Ask for a recess and tell the judge you cannot continue', 'Finish, then tell the lawyer afterwards'], 2,
+    'Saying you are out of your depth is the professional move, not the shameful one. A badly interpreted hearing can be appealed, and your name is on the record.', 'court'],
+  ['At an asylum interview the applicant says something that clearly damages his own case.',
+    ['Soften it a little', 'Leave it out and mention it to his lawyer later', 'Interpret it exactly as he said it', 'Ask him whether he is sure before interpreting'], 2,
+    'You interpret it. Deciding what helps a case belongs to the lawyer and the officer. An interpreter who edits has become a witness.', 'imm'],
+  ['After the appointment, a woman asks you to help her fill in her N-400.',
+    ['Help her, it is only a form', 'Say no, and point her to a lawyer or an accredited representative', 'Fill in the easy parts and leave the rest', 'Help her, for a small fee'], 1,
+    'Filling in immigration forms for people, for money, without being a lawyer or accredited, is the heart of notario fraud. Say no and give her the right door.', 'imm'],
+  ['An officer asks you afterwards what the man told you in Khmer while you were both waiting.',
+    ['Say you cannot repeat anything from your work', 'Tell the officer, he has a right to know', 'Tell him only the part that sounded important', 'Ask the man for permission first'], 0,
+    'What you heard in your role is not yours to hand over. If a lawyer was anywhere in it, it may be privileged as well.', 'imm'],
+  ['The applicant calls the man who travelled with him “បង.” You do not know if that means a brother or an older friend.',
+    ['Say “brother”', 'Leave the word out, it is only a title', 'Say “friend”', 'Say what is certain and ask him to clarify the relationship'], 3,
+    'Khmer kinship words do not map onto English. In an asylum claim, whether that man was his brother can decide the case. Ask.', 'imm'],
+  ['The judge asks a question and the respondent turns and answers you directly, looking at you.',
+    ['Answer the judge on his behalf', 'Tell him to look at the judge', 'Interpret his answer to the court in the first person', 'Ask the judge to repeat the question'], 2,
+    'Interpret it, in the first person, to the court. Where he looks is not your problem. What he says is.', 'imm'],
+  ['A man tells you he paid someone $8,000 who promised him a work permit in three weeks.',
+    ['Tell him he has been cheated', 'Give him the number of a legal aid office', 'Say nothing, it is not relevant to the interview', 'Interpret it, like everything else he says'], 3,
+    'Interpret it. It is relevant, and it is not yours to judge. A lawyer can act on notario fraud. You, in role, cannot.', 'imm'],
+  ['The applicant does not understand a question and asks you to explain it.',
+    ['Interpret “I do not understand the question” and let the officer rephrase', 'Explain it in simpler Khmer', 'Explain it, then interpret his answer', 'Ask the officer to explain it to you first'], 0,
+    'His confusion is part of the record. Interpret it. An officer rephrasing is evidence; you rephrasing is not.', 'imm'],
+  ['You are asked to interpret at your cousin’s asylum interview.',
+    ['Do it, you know the family history best', 'Turn it down and say why', 'Do it, but tell the officer she is your cousin', 'Do it only if she asks you to'], 1,
+    'Knowing the family history is exactly the problem. You cannot be neutral, and the case can be attacked because you were there. Turn it down.', 'imm']
 ];
 /* ---------- Comparing speech ---------- */
 const ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
@@ -1959,7 +2009,14 @@ function mergeIn(other) {
     const mine = S[part][k], theirs = other[part][k];
     if (theirs && !old(part, theirs) && (!mine || (theirs.t || 0) > (mine.t || 0))) { S[part][k] = JSON.parse(JSON.stringify(theirs)); changed = true; }
   }
-  if (other.quiz && (other.quiz.t || 0) >= (S.wiped || 0) && (!S.quiz || other.quiz.best > S.quiz.best)) { S.quiz = Object.assign({}, other.quiz); changed = true; }
+  if (other.quiz && (other.quiz.t || 0) >= (S.wiped || 0)) {
+    const by = Object.assign({}, S.quiz && S.quiz.f), them = other.quiz.f || {};
+    Object.keys(them).forEach(f => { if ((them[f] || 0) > (by[f] || 0)) { by[f] = them[f]; changed = true; } });
+    if (!S.quiz || other.quiz.best > S.quiz.best || changed) {
+      S.quiz = { best: Math.max.apply(null, Object.values(by).concat([other.quiz.best || 0, (S.quiz && S.quiz.best) || 0])), f: by, t: Math.max(other.quiz.t || 0, (S.quiz && S.quiz.t) || 0) };
+      changed = true;
+    }
+  }
   if ((other.at || 0) > S.at) { S.field = FIELDS[other.field] ? other.field : S.field; S.rom = other.rom !== false; changed = true; }
   return changed;
 }
@@ -2651,20 +2708,34 @@ function callDone(c) {
 
 /* Job */
 const STEPS = [
-  ['lang', 'Be sure of both languages', `<p>Certification asks for proof that you know English and Khmer well. A degree, college credits or a language test can count. You also need to be 18 and have a high school diploma or GED.</p>`],
-  ['train', 'Take a 40-hour medical interpreter course', `<p>Both national certificates ask for at least 40 hours of training. Before you pay, ask the school if CCHI and NBCMI accept the course.</p><p class="links"><a href="https://health.ucdavis.edu/media-resources/interpreting-services/documents/pdfs/Training%20docts/cwflyer-registration-open-2026-accessible.pdf" target="_blank" rel="noopener">Example: the UC Davis Health course</a></p>`],
+  ['lang', 'Be sure of both languages', `<p>Every credential asks for proof that you know English and Khmer well. A degree, college credits or a language test can count. You also need to be 18 and have a high school diploma or GED.</p>`],
+  ['train', 'Take a 40-hour interpreter course', `<p>Both medical certificates ask for at least 40 hours of training, and a court orientation assumes you have done something like it. Before you pay, ask the school whether CCHI and NBCMI accept the course.</p><p class="links"><a href="https://health.ucdavis.edu/media-resources/interpreting-services/documents/pdfs/Training%20docts/cwflyer-registration-open-2026-accessible.pdf" target="_blank" rel="noopener">Example: the UC Davis Health course</a></p>`],
   ['apply', 'Apply for your first jobs', `<p>The Khmer listings we read asked for strong English and Khmer and a high school diploma. Phone and video jobs also want a quiet, private room. Some take you while you are still doing the 40-hour course.</p>
     <p class="links"><a href="https://www.ziprecruiter.com/Jobs/Remote-Khmer" target="_blank" rel="noopener">Remote Khmer jobs on ZipRecruiter</a><a href="https://jobgether.com/offer/6add078822c2644c03eb2245-khmer-interpreter" target="_blank" rel="noopener">LanguageLine: phone and video, $20 to $23 an hour</a><a href="https://apply.workable.com/liberty-language-services/j/40A442C7AC/" target="_blank" rel="noopener">Liberty Language Services: in person near Washington, D.C., from $27 an hour</a><a href="https://jobs.lever.co/lsaweb/73dfd314-d9a7-4b42-9081-c2cc138f42ea" target="_blank" rel="noopener">Language Services Associates: in person, Virginia</a></p>
     <p class="small soft">Listings close quickly. If one is gone, search for “Khmer interpreter.” Never pay to get hired, and never deposit a check and send part of it back.</p>`],
-  ['cert', 'Get certified', `<p>There is no national medical test in Khmer yet. Both groups test you in English.</p>
-    <h3>CoreCHI-P, from CCHI</h3><p>Two exams: a knowledge test, then a spoken English-to-English test. It costs $231 to start. The spoken test was listed at $302. The older CoreCHI title, with only the first exam, ends December 31, 2026.</p>
-    <p class="links"><a href="https://cchicertification.org/certifications/eligibility/" target="_blank" rel="noopener">CCHI requirements</a><a href="https://cchicertification.org/certifications/fees/" target="_blank" rel="noopener">CCHI fees</a></p>
-    <h3>Hub-CMI, from NBCMI</h3><p>One written exam. It costs $230 in all, and you renew it every four years.</p><p class="links"><a href="https://www.certifiedmedicalinterpreters.org/hub-cmi-all-other-languages" target="_blank" rel="noopener">Hub-CMI requirements</a></p>`],
-  ['court', 'Move up to hospitals and courts', `<p>Interpreters on staff at hospitals earn a median of $63,000 a year. Courts run their own exams. In California, Khmer became a “registered” language on January 1, 2025, so you take a written exam and speaking tests instead of the certification exam.</p>
-    <p class="links"><a href="https://languageaccess.courts.ca.gov/court-interpreters-resources/become-court-interpreter" target="_blank" rel="noopener">California court interpreters</a><a href="https://www.dshs.wa.gov/administrations-and-offices/dshs-administrations/office-secretary/language-testing-and-certification-program/become-interpreter-or-document-translator" target="_blank" rel="noopener">Washington State medical interpreters</a></p>`]
+  ['cert', 'Get certified in medicine', `<p>There is no medical interpreting exam in Khmer. Both bodies test you in English.</p>
+    <h3>CoreCHI-P, from CCHI</h3><p>Two exams: a multiple-choice knowledge exam, then a spoken English-to-English exam. Starting costs $231, and the spoken exam is $302. The spoken one is only given at test centres in the USA and Canada.</p>
+    <p><b>This changes on January 1, 2027.</b> Until December 31, 2026, passing the first exam alone earns the older CoreCHI title. From January 1, CCHI awards only CHI and CoreCHI-P, and anyone who passes the knowledge exam has one year to pass the spoken exam or the credential does not come. If you already hold CoreCHI from 2025 or 2026, you have two years from your award date.</p>
+    <p class="links"><a href="https://cchicertification.org/certifications/eligibility/" target="_blank" rel="noopener">CCHI requirements</a><a href="https://cchicertification.org/sunsetting-corechi/" target="_blank" rel="noopener">What changes in 2027</a><a href="https://cchicertification.org/certifications/fees/" target="_blank" rel="noopener">CCHI fees</a></p>
+    <h3>Hub-CMI, from NBCMI</h3><p>One written exam: $40 to register and $190 for the exam. Their page gives two different answers about how long it lasts, so ask them before you pay. CCHI does not accept a Hub-CMI on its own as proof of your Khmer.</p><p class="links"><a href="https://www.certifiedmedicalinterpreters.org/hub-cmi-all-other-languages" target="_blank" rel="noopener">Hub-CMI requirements</a></p>`],
+  ['courtcert', 'Get certified for the courts', `<p>This is the part most people are told is closed to them, and it is not. There is no federal exam in Khmer — the federal court exam is Spanish only — but several states run the full court interpreter oral exam in Khmer, and passing it makes you <b>certified</b>, the top rung.</p>
+    <p>The shape is the same almost everywhere: an orientation, then a written English exam, then the oral exam, which tests sight translation, consecutive and simultaneous interpreting.</p>
+    <h3>Illinois</h3><p>Khmer is on the list of full oral exams. The written exam needs 80%. On the oral, 70% makes you certified and 60% makes you registered. Out-of-state candidates pay $300 for the oral. Orientation runs twice a year.</p>
+    <p class="links"><a href="https://www.illinoiscourts.gov/public/find-a-language-interpreter/language-interpreter-getting-certified/" target="_blank" rel="noopener">Illinois court interpreters</a></p>
+    <h3>Delaware</h3><p>Khmer is on the list of languages Delaware certifies by oral exam. Orientation each February ($65 in state, $120 out of state), written exam each April (80% to pass), oral exam each September in Wilmington ($300, and you need 70% in every section in one sitting). Then a background check and the oath.</p>
+    <p class="links"><a href="https://courts.delaware.gov/aoc/courtinterpreter/" target="_blank" rel="noopener">Delaware court interpreters</a></p>
+    <h3>California</h3><p>California moved Khmer to “registered” on January 1, 2025, so there you take a written exam and speaking tests rather than the certification exam. Registered is still paid court work.</p>
+    <p class="links"><a href="https://languageaccess.courts.ca.gov/court-interpreters-resources/become-court-interpreter" target="_blank" rel="noopener">California court interpreters</a></p>
+    <p class="small soft">States change which languages they certify, and fees and dates move every year. Check your own state’s court website before you pay for anything.</p>`],
+  ['imm', 'Work in immigration court', `<p>Immigration court is federal, and it does not hire interpreters off the street. Its own manual says a court uses three things: staff interpreters it employs, contract interpreters, and telephone interpreting.</p>
+    <p>Staff jobs are federal jobs and are advertised like any other. The contract work goes through whichever language company holds the Justice Department contract at the time, so look for the current one by name rather than trusting an old link. A contract interpreter takes the interpreter’s oath in the courtroom itself.</p>
+    <p class="links"><a href="https://www.justice.gov/eoir/policy-manual-eoir/part-II/icpm/chapter-3-10" target="_blank" rel="noopener">How immigration courts get interpreters</a><a href="https://www.usajobs.gov/search/results/?k=interpreter" target="_blank" rel="noopener">Federal interpreter jobs on USAJOBS</a></p>
+    <p class="small soft">Asylum interviews, detention calls and USCIS appointments are a separate market, usually reached through an agency rather than the government.</p>`],
+  ['up', 'Move up', `<p>Interpreters on staff at hospitals earn a median of $63,000 a year. Court work pays by the day or half day and generally pays better than phone work, which is why the oral exam is worth the trouble. Certified court interpreters are also scarce in Khmer, and scarcity is leverage.</p>
+    <p class="links"><a href="https://www.dshs.wa.gov/administrations-and-offices/dshs-administrations/office-secretary/language-testing-and-certification-program/become-interpreter-or-document-translator" target="_blank" rel="noopener">Washington State medical interpreters</a></p>`]
 ];
 V.job = () => head('Get job-ready', 'ត្រៀមខ្លួនធ្វើការ', 'Interpreters speak. Translators write. This app trains the speaking job.')
-  + `<ul class="list">${linkRow('rules', 'Rules of the job', 'ក្រមសីលធម៌អ្នកបកប្រែ', '')}${linkRow('lines', 'Lines to know by heart', 'ប្រយោគដែលត្រូវចាំ', '')}${linkRow('test', 'Practice test', 'តេស្តសាកល្បង', S.quiz ? `Best: ${S.quiz.best} of ${QUIZ.length}` : `${QUIZ.length} questions about real situations`)}</ul>
+  + `<ul class="list">${linkRow('rules', 'Rules of the job', 'ក្រមសីលធម៌អ្នកបកប្រែ', '')}${linkRow('lines', 'Lines to know by heart', 'ប្រយោគដែលត្រូវចាំ', '')}${linkRow('test', 'Practice test', 'តេស្តសាកល្បង', quizBest() ? `Best: ${quizBest()} of ${quizSet().length}` : `${quizSet().length} questions about real ${FIELDS[S.field].en.toLowerCase()} situations`)}</ul>
   <section class="sec"><h2>Steps to paid work</h2><ol class="steps">${STEPS.map(([id, t, b]) => `<li><label class="tick"><input type="checkbox" data-step="${id}"${S.steps[id] && S.steps[id].v ? ' checked' : ''}>${t}</label><div class="body">${b}</div></li>`).join('')}</ol></section>
   <section class="sec"><h2>What it pays</h2><div class="pay"><div><b>$28.93</b><span>an hour: the middle wage for all U.S. interpreters and translators, May 2025</span></div><div><b>$17 to $30</b><span>an hour: most Khmer phone and video listings we found</span></div><div><b>$27 to $50</b><span>an hour: two in-person medical listings, from <a href="https://apply.workable.com/liberty-language-services/j/40A442C7AC/" target="_blank" rel="noopener">Liberty</a> and <a href="https://www.ziprecruiter.com/Jobs/Cambodian" target="_blank" rel="noopener">Universal Language Service</a></span></div></div>
     <p class="note" style="margin-top:10px">Checked December 23, 2026. National wages are from the <a href="https://www.bls.gov/ooh/media-and-communication/interpreters-and-translators.htm" target="_blank" rel="noopener">Bureau of Labor Statistics</a>. Fees and rules change, so open the links before you pay for anything.</p></section>`;
@@ -2673,17 +2744,22 @@ V.rules = () => back('job', 'Job') + head('Rules of the job', 'ក្រមស�
   <p class="sec note">Written in plain words from common U.S. interpreter ethics. Read the full codes: <a href="https://www.ncihc.org/ncihc-national-code-of-ethics" target="_blank" rel="noopener">NCIHC</a> for health care, and <a href="https://najit.org/" target="_blank" rel="noopener">NAJIT</a> for the courts. The court code is stricter. In a clinic you may flag a cultural mix-up; in a courtroom you interpret, and that is all.</p><div class="gap"></div><a class="btn main wide" href="#test">Take the practice test</a>`;
 V.lines = () => back('job', 'Job') + head('Lines to know by heart', 'ប្រយោគដែលត្រូវចាំ', 'Interpreters call themselves “the interpreter,” so nobody mixes up their words with the speaker’s.')
   + `<ul class="rules">${LINES.map(([id, when, en, k]) => `<li><p class="soft">${esc(when)}</p><h2>${esc(en)}</h2>${sayBlock('line-' + id, { target: en, long: true, rec: false })}<p class="k" lang="km" style="margin-top:10px">${esc(k)}</p></li>`).join('')}</ul>`;
-let quiz = store.get('kip-quiz', 'session') || { i: 0, pick: [] };
+const quizSet = () => QUIZ.filter(q => q[4] === S.field);
+const quizBest = () => (S.quiz && S.quiz.f && S.quiz.f[S.field]) || 0;
+let quiz = store.get('kip-quiz', 'session') || { i: 0, pick: [], f: '' };
 const keepQuiz = () => store.set('kip-quiz', quiz, 'session');
+/* Switching field mid-test would leave you on question 9 of a 8-question set. */
+const freshQuiz = () => { if (quiz.f !== S.field) { quiz = { i: 0, pick: [], f: S.field }; keepQuiz(); } };
 V.test = () => {
-  const n = QUIZ.length;
+  freshQuiz();
+  const Q = quizSet(), n = Q.length;
   if (quiz.i >= n) {
-    const right = QUIZ.filter((q, i) => quiz.pick[i] === q[2]).length, wrong = QUIZ.filter((q, i) => quiz.pick[i] !== q[2]);
+    const right = Q.filter((q, i) => quiz.pick[i] === q[2]).length, wrong = Q.filter((q, i) => quiz.pick[i] !== q[2]);
     return back('job', 'Job') + head(`${right} of ${n} right`, '', right === n ? 'You know the rules of the job.' : 'Read these again, then retake the test.')
       + (wrong.length ? `<ul class="rules">${wrong.map(q => `<li><h3>${mixed(q[0])}</h3><p style="margin:6px 0">${esc(q[1][q[2]])}</p><p class="soft">${mixed(q[3])}</p></li>`).join('')}</ul>` : '')
       + `<div class="gap"></div><button class="btn main wide" data-act="quizagain">Take it again</button>`;
   }
-  const q = QUIZ[quiz.i], p = quiz.pick[quiz.i], done = p != null;
+  const q = Q[quiz.i], p = quiz.pick[quiz.i], done = p != null;
   return back('job', 'Job') + `<p class="soft" style="margin-top:8px">Question ${quiz.i + 1} of ${n}</p><h1 class="quizq" tabindex="-1">${mixed(q[0])}</h1>
     <div class="choices">${q[1].map((c, i) => `<button class="btn${done && i === q[2] ? ' good' : done && i === p ? ' bad' : ''}" data-act="pick" data-n="${i}"${done ? ' disabled' : ''}>${done && i === q[2] ? I('check') : done && i === p ? I('close') : ''}<span>${esc(c)}</span></button>`).join('')}</div>
     <div aria-live="polite">${done ? `<p class="why"><b>${p === q[2] ? 'Right.' : 'Not this one.'}</b> ${mixed(q[3])}</p>` : ''}</div>
@@ -2766,14 +2842,19 @@ const ACT = {
   callnext: () => { talk.i++; talk.open = talk.show = false; keepTalk(); render(); },
   ask: () => askClaude(),
   pick: b => {
-    const won = +b.dataset.n === QUIZ[quiz.i][2];
+    const won = +b.dataset.n === quizSet()[quiz.i][2];
     quiz.pick[quiz.i] = +b.dataset.n; keepQuiz(); render(true);
     if (won) hearts($('.choices .good'));
     const n = $('[data-act=quiznext]'); if (n) { n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest' }); }
   },
   quiznext: () => {
     quiz.i++; keepQuiz();
-    if (quiz.i >= QUIZ.length) { const r = QUIZ.filter((q, i) => quiz.pick[i] === q[2]).length; S.quiz = { best: Math.max(r, S.quiz ? S.quiz.best : 0), t: Date.now() }; save(); }
+    if (quiz.i >= quizSet().length) {
+      const r = quizSet().filter((q, i) => quiz.pick[i] === q[2]).length, by = Object.assign({}, S.quiz && S.quiz.f);
+      by[S.field] = Math.max(r, by[S.field] || 0);
+      S.quiz = { best: Math.max.apply(null, Object.values(by)), f: by, t: Date.now() };
+      save();
+    }
     render();
   },
   quizagain: () => { quiz = { i: 0, pick: [] }; keepQuiz(); render(); },

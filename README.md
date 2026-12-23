@@ -8,7 +8,8 @@ A free phone web app for Khmer speakers who want paid work as interpreters.
   grouped into 26 topics
 - A Khmer–English dictionary with about 12,000 Khmer words, from Wiktionary
 - 11 practice calls: 5 medical, 3 court, 3 immigration
-- Rules of the job, a practice test, and steps to certification and paid work
+- Rules of the job, a 28-question practice test that follows your field, and steps to
+  certification and paid work in all three
 
 ## Help wanted
 
@@ -27,11 +28,10 @@ issue or a pull request at
   reading, not from years in the booth. If I have the practice wrong, tell me.
 - **Working interpreters.** The job pages cover certification, pay and the rules of the
   job. If something there is out of date or wrong for your state, say so.
-- **Court and immigration job advice.** The words and the calls now cover three fields,
-  but the practice test is still twelve medical scenarios and the steps to paid work
-  still describe the 40-hour medical course. Court interpreting has its own path, its
-  own exams and its own stricter code. If you have walked it, that is the most useful
-  thing you could add.
+- **Court and immigration job advice.** The steps now cover court certification and
+  immigration court work, checked against the state court websites in December 2026.
+  Fees, exam dates and which languages a state certifies all change every year. If your
+  state is wrong, or if you have actually sat one of these exams in Khmer, say so.
 - **Careers advice.** How you actually got hired, what the tests were really like, which
   agencies are worth it, what you wish you had known. That is the part no handbook covers
   and it would help the people using this.
