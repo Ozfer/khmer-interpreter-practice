@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Khmer interpreter practice</title>
-<meta name="description" content="Free practice for Khmer speakers who want paid work as interpreters: 179 medical, court and immigration words with sound and a speech check, a Khmer dictionary, practice calls, and steps to paid work.">
+<meta name="description" content="Free practice for Khmer speakers who want paid work as interpreters: 327 medical, court and immigration words with sound and a speech check, a Khmer dictionary, practice calls, and steps to paid work.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#b3122d">
+<meta name="theme-color" content="#12479e">
 <link rel="canonical" href="https://ozfer.github.io/khmer-interpreter-practice/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ozfer.github.io/khmer-interpreter-practice/">
@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://ozfer.github.io/khmer-interpreter-practice/preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Red and white Khmer cloth with the words: learn to interpret, Khmer interpreter practice">
+<meta property="og:image:alt" content="Blue and white Khmer cloth with the words: learn to interpret, Khmer interpreter practice">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
@@ -24,31 +24,31 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&family=Moul&display=swap">
 <style>
-/* Red and white krama cloth is the look. Khmer text is always krama red.
-   Teal means one thing: you said it right. */
+/* Blue and white krama cloth is the look. Khmer text is always krama blue.
+   Green means one thing: you said it right. */
 :root {
   color-scheme: light;
-  --ground: #fdf8f8; --sheet: #ffffff; --ink: #2b0c14; --soft: #71434d; --line: #ead0d5;
-  --krama: #b3122d; --krama-press: #930d23; --khmer: #a60f29;
-  --check: rgba(179, 18, 45, .52); --cloth: #ffffff; --lift: rgba(80, 8, 24, .2);
-  --right: #0a6a5e; --right-bg: #def2ee; --field: #ffffff;
+  --ground: #f7f9fd; --sheet: #ffffff; --ink: #0d1a2b; --soft: #4a5b73; --line: #d3dfee;
+  --krama: #12479e; --krama-press: #0d3579; --khmer: #0f4391;
+  --check: rgba(18, 71, 158, .52); --cloth: #ffffff; --lift: rgba(8, 32, 80, .2);
+  --right: #0a6a2e; --right-bg: #dff2e4; --field: #ffffff; --heart: #e11d48;
   --font: "Kantumruy Pro", "Noto Sans Khmer", "Khmer Sangam MN", "Khmer OS", system-ui, sans-serif;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme=light]) {
     color-scheme: dark;
-    --ground: #1a090e; --sheet: #2a121b; --ink: #fbebed; --soft: #d6adb5; --line: #532c38;
-    --krama: #c01a37; --krama-press: #a3132d; --khmer: #ff9fae;
-    --check: rgba(210, 36, 68, .5); --cloth: #35101c; --lift: rgba(0, 0, 0, .45);
-    --right: #6adcc9; --right-bg: #11342f; --field: #1f0c13;
+    --ground: #0a1420; --sheet: #13233a; --ink: #e9f0fb; --soft: #a9bdd8; --line: #2c4059;
+    --krama: #2f6fd0; --krama-press: #275dae; --khmer: #9fc6ff;
+    --check: rgba(60, 130, 230, .5); --cloth: #102035; --lift: rgba(0, 0, 0, .45);
+    --right: #6adc8f; --right-bg: #113422; --field: #0f1a28; --heart: #ff7d94;
   }
 }
 :root[data-theme=dark] {
   color-scheme: dark;
-  --ground: #1a090e; --sheet: #2a121b; --ink: #fbebed; --soft: #d6adb5; --line: #532c38;
-  --krama: #c01a37; --krama-press: #a3132d; --khmer: #ff9fae;
-  --check: rgba(210, 36, 68, .5); --cloth: #35101c; --lift: rgba(0, 0, 0, .45);
-  --right: #6adcc9; --right-bg: #11342f; --field: #1f0c13;
+  --ground: #0a1420; --sheet: #13233a; --ink: #e9f0fb; --soft: #a9bdd8; --line: #2c4059;
+  --krama: #2f6fd0; --krama-press: #275dae; --khmer: #9fc6ff;
+  --check: rgba(60, 130, 230, .5); --cloth: #102035; --lift: rgba(0, 0, 0, .45);
+  --right: #6adc8f; --right-bg: #113422; --field: #0f1a28; --heart: #ff7d94;
 }
 * { box-sizing: border-box; min-width: 0; }
 html, body { height: 100%; }
@@ -188,6 +188,16 @@ summary::before { content: ""; width: 8px; height: 8px; margin: 0 12px 0 4px; bo
 .verdict { font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
 .verdict.clear { color: var(--right); background: var(--right-bg); padding: 8px 12px; border-radius: 8px; }
 .marks .miss { color: var(--khmer); text-decoration: underline wavy 1.5px; text-underline-offset: 4px; font-weight: 600; }
+/* Mini hearts for a right answer. Red on purpose, against the blue.
+   They sit above everything and catch no taps. */
+#hearts { position: fixed; inset: 0; pointer-events: none; z-index: 60; overflow: hidden; }
+#hearts i { position: absolute; display: block; width: var(--sz); height: var(--sz); color: var(--heart); will-change: transform, opacity; animation: floatup var(--dur) cubic-bezier(.2, .7, .4, 1) forwards; }
+#hearts svg { width: 100%; height: 100%; fill: currentColor; stroke: none; }
+@keyframes floatup {
+  0%   { transform: translate(-50%, -50%) scale(.3) rotate(var(--rot)); opacity: 0; }
+  18%  { transform: translate(-50%, -50%) scale(1.12) rotate(var(--rot)); opacity: 1; }
+  100% { transform: translate(calc(-50% + var(--dx)), calc(-50% - var(--rise))) scale(.72) rotate(var(--rot)); opacity: 0; }
+}
 .typed { display: flex; gap: 8px; margin-top: 10px; }
 .recs { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
 .recs:empty { display: none; }
@@ -289,6 +299,12 @@ body:not(.run) .foot { bottom: calc(66px + env(safe-area-inset-bottom)); padding
 @media (prefers-reduced-motion: reduce) {
   .mic.live, .dot { animation: none; }
   .mic.live { box-shadow: 0 0 0 5px var(--check); }
+  #hearts i { animation: fadeheart var(--dur) ease-out forwards; }
+  @keyframes fadeheart {
+    0% { transform: translate(-50%, -50%); opacity: 0; }
+    20% { transform: translate(-50%, -50%); opacity: 1; }
+    100% { transform: translate(-50%, -50%); opacity: 0; }
+  }
 }
 </style>
 </head>
@@ -305,6 +321,7 @@ body:not(.run) .foot { bottom: calc(66px + env(safe-area-inset-bottom)); padding
     <button data-act="share" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5V20h14v-7.5"/></svg>Share<small lang="km">ចែករំលែក</small></button>
   </nav>
 </div>
+<div id="hearts" aria-hidden="true"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <noscript>This page needs JavaScript to run.</noscript>
 <script>
@@ -339,7 +356,8 @@ const SOURCES = {
   K: { short: 'Hello Krupet', name: 'Hello Krupet, a Cambodian health site', url: 'https://hellokrupet.com/' },
   N: { short: 'Khmer health news', name: 'VOA Khmer and RFA Khmer health reports', url: 'https://khmer.voanews.com/' },
   T: { short: 'Khmer Rouge tribunal lexicon', name: 'Khmer Rouge tribunal (ECCC) legal lexicon', url: 'https://eccc.gov.kh/en/lexicon' },
-  R: { short: '“Know Your Rights” page', name: 'Rep. Lori Trahan’s “Know Your Rights” page in Khmer', url: 'https://trahan.house.gov/know-your-rights/know_your_rights_khmer.htm' }
+  R: { short: '“Know Your Rights” page', name: 'Rep. Lori Trahan’s “Know Your Rights” page in Khmer', url: 'https://trahan.house.gov/know-your-rights/know_your_rights_khmer.htm' },
+  W: { short: 'Wiktionary', name: 'Wiktionary’s Khmer entries, the same dictionary this app searches', url: 'https://en.wiktionary.org/wiki/Category:Khmer_lemmas' }
 };
 
 const ROWS = [
@@ -362,7 +380,18 @@ const ROWS = [
 ['desk','outpatient','OWT-pay-shunt','អ្នកជំងឺមិនសម្រាកនៅមន្ទីរពេទ្យ','neak chum-ngeu min sâm-rak nov mun-ti pét','Getting care without staying overnight.','This is outpatient surgery, so you go home the same day.','H'],
 ['desk','follow-up care','FOL-oh-up kair','ការថែទាំបែបតាមដាន','kar thae-toam baeb tam-dan','Visits after a treatment to check how you are doing.','Follow-up care is important after surgery.','H'],
 ['desk','bill','bil','វិក្កយបត្រ','vi-ka-ya-bat','A paper that says how much you owe.','You may get a bill in the mail.','H'],
-
+['desk','doctor','DOK-ter','គ្រូពេទ្យ','kru pêt','The person who examines you and decides the treatment.','The doctor will be with you in ten minutes.','W','Khmer also says លោកគ្រូ or អ្នកគ្រូ to a doctor’s face, like “sir” or “ma’am.”'],
+['desk','nurse','NURS','គិលានុបដ្ឋាយិកា','ki-lia-nu-pât-thaa-yi-ka','The person who takes your blood pressure and gives shots.','The nurse will take you to the room.','W','That long word is the formal one. Most people say នាងពេទ្យ or just អ្នកពេទ្យ. The male form is គិលានុបដ្ឋាក.'],
+['desk','pharmacy','FAR-muh-see','ឱសថស្ថាន','aô-sât-thaan','The shop where you pick up your medicine.','Take this to the pharmacy downstairs.','W'],
+['desk','waiting room','WAY-ting room','សាលរងចាំ','saal rông cham','The room where you sit until you are called.','Please wait in the waiting room.','W'],
+['desk','medical records','MED-ih-kul REK-ords','កំណត់ត្រាពេទ្យ','kâm-nât tra pêt','The written file of everything done for you.','You can ask for a copy of your medical records.','D'],
+['desk','release of information','ree-LEESE of in-for-MAY-shun','ការអនុញ្ញាតឱ្យផ្សព្វផ្សាយព័ត៌មាន','kar a-nu-nhat aoy phsâp-phsay pôr-tô-mean','A paper you sign to let one office send your file to another.','Sign the release of information so we can get your old X-rays.','D','Long in both languages. Say what it does, not just the title.'],
+['desk','emergency contact','ee-MUR-jen-see KON-takt','អ្នកទាក់ទងពេលមានអាសន្ន','neak teak-tông pel mean aa-sân','The person to call if something happens to you.','Who is your emergency contact?','D'],
+['desk','deductible','dee-DUK-tih-bul','ប្រាក់កាត់កង','prak kat kâng','What you pay yourself each year before the insurance starts paying.','Your deductible is five hundred dollars.','D','No Khmer word matches. Explain it: the amount you pay first, each year, before insurance pays.'],
+['desk','discharge instructions','DIS-charj in-STRUK-shuns','ការណែនាំពេលចេញពីមន្ទីរពេទ្យ','kar nae-noam pel chenh pi mun-ti pêt','The paper telling you what to do after you go home.','Read the discharge instructions before you leave.','D'],
+['desk','second opinion','SEK-und uh-PIN-yun','មតិពីគ្រូពេទ្យទីពីរ','mo-te pi kru pêt ti pi','Asking another doctor what they think.','You have the right to a second opinion.','D'],
+['desk','intake form','IN-tayk form','ទម្រង់ចុះឈ្មោះ','tum-rông choh chhmoh','The first paper you fill in at a new clinic.','Please fill in this intake form.','D'],
+['desk','telehealth','TEL-ee-helth','ការពិគ្រោះពេទ្យតាមវីដេអូ','kar pi-krouh pêt tam vi-dé-o','Seeing the doctor by video or phone instead of in person.','Your next visit is a telehealth visit.','D'],
 /* Symptoms */
 ['symptom','fever','FEE-ver','គ្រុនក្តៅ','krun kdav','A body temperature that is too high.','Did you have a fever last night?','H','ក្តៅខ្លួន, “hot body,” is the everyday way to say it. Listen for the full word: គ្រុនចាញ់ is malaria and គ្រុនឈាម is dengue.'],
 ['symptom','chest pain','chest PAYN','ឈឺទ្រូង','chheu troung','Pain in the front of the upper body.','When did the chest pain start?','H'],
@@ -383,7 +412,20 @@ const ROWS = [
 ['symptom','burning pain','BUR-ning payn','ផ្សា','phsa','Pain that feels hot, like fire or acid.','Do you feel a burning pain when you urinate?','D','Doctors use the kind of pain as a clue. ផ្សា is burning or stinging, ចុក is cramping or stabbing, and ឈឺ is pain in general.'],
 ['symptom','palpitations','pal-pih-TAY-shunz','ញ័រទ្រូង','nhoa troung','Feeling your heart beat fast, hard or unevenly.','Do the palpitations come when you are resting?','K','VOA Khmer reports that people also call this ខ្យល់ចាប់. Interpret what the patient feels, and keep the word they used.'],
 ['symptom','weight loss','WAYT laws','ស្រកទម្ងន់','srâk tum-ngun','Getting lighter, sometimes without trying.','Have you had any weight loss without trying?','K'],
-
+['symptom','headache','HED-ayk','ឈឺក្បាល','chheu kbal','Pain in the head.','How long have you had this headache?','W'],
+['symptom','sore throat','sor throht','ឈឺបំពង់ក','chheu bâm-pông kâ','Pain when you swallow.','Do you have a sore throat?','D'],
+['symptom','back pain','bak payn','ឈឺខ្នង','chheu khnâng','Pain along the back.','Show me where the back pain is.','D'],
+['symptom','blurry vision','BLUR-ee VIZH-un','ភ្នែកស្រវាំង','phnêk srô-veang','Seeing things unclear or out of focus.','Do you have blurry vision in both eyes?','D'],
+['symptom','heartburn','HART-burn','ក្រហាយទ្រូង','krâ-hay truong','A burning feeling in the chest after eating.','The heartburn is worse at night.','D','Not the heart. Say the burning feeling, or the patient may think it is a heart problem.'],
+['symptom','bloating','BLOH-ting','ហើមពោះ','haem puoh','A full, tight feeling in the belly.','Do you get bloating after you eat?','D'],
+['symptom','sweating','SWET-ing','បែកញើស','baek nheuh','Water coming out of the skin.','Were you sweating at night?','W'],
+['symptom','loss of appetite','loss of AP-ih-tyt','បាត់ចំណង់អាហារ','bat châm-nâng aa-ha','Not wanting to eat.','Have you had any loss of appetite?','D'],
+['symptom','hoarse voice','horse voyss','សំឡេងស្អក','sâm-léng sâk','A rough or weak voice.','How long has your voice been hoarse?','D'],
+['symptom','wheezing','WEE-zing','ដកដង្ហើមមានសូរ','dâk dâng-haem mean sou','A whistling sound when you breathe.','I can hear some wheezing.','D'],
+['symptom','bruise','brooz','ជាំ','cheam','A dark mark under the skin from a knock.','Where did this bruise come from?','W'],
+['symptom','frequent urination','FREE-kwent yoor-ih-NAY-shun','នោមញឹក','noum nhœk','Needing to pass water many times.','Frequent urination can be a sign of diabetes.','D'],
+['symptom','stiff neck','stif nek','រឹងក','rœng kâ','A neck that will not turn or bend.','A stiff neck with a fever is serious.','D'],
+['symptom','blood in the stool','blud in the stool','ឈាមក្នុងលាមក','chhiem knong lia-mok','Blood seen when you go to the toilet.','Have you seen any blood in your stool?','D'],
 /* Body */
 ['body','kidney','KID-nee','តម្រងនោម','tâm-râng noum','One of the two organs that clean the blood and make urine.','Your kidneys are not cleaning your blood well.','H','តម្រង means filter and នោម means urinate, so the Khmer name explains the job.'],
 ['body','liver','LIV-er','ថ្លើម','thlaeum','The large organ that cleans the blood and stores energy.','The virus can hurt your liver.','V'],
@@ -398,7 +440,26 @@ const ROWS = [
 ['body','nerve','nurv','សរសៃប្រសាទ','sâ-sai prâ-sat','A thin line in the body that carries feeling and movement.','High blood sugar can damage the nerves in your feet.','K','សរសៃ alone can mean a nerve, a tendon or a blood vessel. If the patient only says សរសៃ, ask which one.'],
 ['body','blood vessel','BLUD VES-ul','សរសៃឈាម','sâ-sai chheam','A tube that carries blood.','Smoking makes your blood vessels narrow.','H'],
 ['body','thyroid','THY-royd','ក្រពេញទីរ៉ូអ៊ីត','krâ-penh ti-ro-it','A gland in the neck that controls how fast the body uses energy.','Your thyroid is working too fast.','K'],
-
+['body','heart','hart','បេះដូង','beh dong','The muscle that pumps the blood.','Your heart sounds normal.','W'],
+['body','stomach','STUM-uk','ក្រពះ','krâ-pĕəh','The bag that holds food after you swallow.','The pain is in the stomach, not the chest.','W','ក្រពះ is the organ. ពោះ is the whole belly. Doctors often mean the organ.'],
+['body','brain','brayn','ខួរក្បាល','khuo kbal','The organ inside the head.','The scan shows no bleeding in the brain.','W'],
+['body','skin','skin','ស្បែក','sbaek','The outside covering of the body.','The skin around the wound is red.','W'],
+['body','bone','bohn','ឆ្អឹង','chha-œng','The hard parts inside the body.','The bone is not broken.','W'],
+['body','muscle','MUS-sul','សាច់ដុំ','sach dom','The soft parts that move the body.','This is a muscle pain, not a heart pain.','W'],
+['body','blood','blud','ឈាម','chhiem','The red liquid in the body.','We need a little blood for the test.','W'],
+['body','throat','throht','បំពង់ក','bâm-pông kâ','The passage at the back of the mouth.','Open your mouth so I can see your throat.','W'],
+['body','eye','eye','ភ្នែក','phnêk','The organ you see with.','Look straight ahead with both eyes open.','W'],
+['body','ear','eer','ត្រចៀក','trâ-chiek','The organ you hear with.','Is there pain in the right ear?','W'],
+['body','shoulder','SHOHL-der','ស្មា','smaa','The joint where the arm meets the body.','Can you lift your shoulder?','W'],
+['body','wrist','rist','កដៃ','kâ dai','The joint between the hand and the arm.','Does it hurt in the wrist?','W'],
+['body','ankle','ANG-kul','កជើង','kâ cheung','The joint between the foot and the leg.','The ankle is swollen.','W'],
+['body','chest','chest','ទ្រូង','truong','The front of the body above the belly.','Any pressure in the chest?','W'],
+['body','abdomen','AB-doh-men','ពោះ','puoh','The belly, between the chest and the hips.','I am going to press on your abdomen.','W','ពោះ is the everyday word. Patients use it for anything from the stomach to the womb, so ask where.'],
+['body','breast','brest','សុដន់','so-dân','The front chest organ that makes milk.','Have you felt a lump in your breast?','W','សុដន់ is the polite, medical word. ដោះ is everyday and can sound blunt in a clinic.'],
+['body','artery','AR-tuh-ree','សរសៃឈាមក្រហម','sâ-sai chhiem krâ-hâm','A tube carrying blood away from the heart.','The artery is narrow here.','W','Literally “red blood vessel.” The vein is the “black” one.'],
+['body','vein','vayn','សរសៃឈាមខ្មៅ','sâ-sai chhiem khmau','A tube carrying blood back to the heart.','I will put the needle in this vein.','W'],
+['body','tendon','TEN-dun','សរសៃពួរ','sâ-sai puo','The cord joining a muscle to a bone.','You have torn a tendon in the shoulder.','W'],
+['body','prostate','PROS-tayt','ប្រូស្តាត','prou-sdat','A small organ in men, below the bladder.','We will check your prostate.','W'],
 /* Illnesses */
 ['illness','diabetes','dy-uh-BEE-teez','ជំងឺទឹកនោមផ្អែម','chum-ngeu teuk noum ph-aem','Too much sugar in the blood.','Diabetes can hurt your eyes, kidneys and feet.','H','Word for word: “sweet urine illness.”'],
 ['illness','high blood pressure','hy BLUD PRESH-er','ជំងឺលើសឈាម','chum-ngeu leuh chheam','Blood pushes too hard on the vessel walls. Also called hypertension.','High blood pressure often has no symptoms.','N','Word for word it is “too much blood,” and some patients hear it that way. Interpret the doctor’s explanation exactly.',{also:'ជំងឺលើសសម្ពាធឈាម',alt:['hypertension']}],
@@ -422,7 +483,22 @@ const ROWS = [
 ['illness','osteoporosis','os-tee-oh-puh-ROH-sis','ជំងឺពុកឆ្អឹង','chum-ngeu puk chh-eung','Bones get thin and break easily.','Osteoporosis makes it easier to break a hip.','N'],
 ['illness','epilepsy','EP-ih-lep-see','ជំងឺអេពីឡឹបស៊ី','chum-ngeu é-pi-leub-si','A brain condition that causes seizures again and again.','He takes medicine every day for epilepsy.','K','You will still hear the old name ឆ្កួតជ្រូក, “pig madness.” Hello Krupet reports that Cambodian neurologists ask people to stop using it.'],
 ['illness','dementia','dih-MEN-shuh','ជំងឺវង្វេងវង្វាន់','chum-ngeu vung-véng vung-voan','Losing memory and thinking skills, usually with age.','Memory loss can be an early sign of dementia.','N','Word for word: “getting lost illness.”'],
-
+['illness','flu','floo','ជំងឺគ្រុនផ្ដាសាយ','chum-ngeu krun phdaa-say','A fever illness that spreads, with aches and a cough.','The flu shot is free here.','W'],
+['illness','COVID-19','KOH-vid nyn-TEEN','ជំងឺកូវីដ១៩','chum-ngeu ko-vit mu-phey-pram-buon','The illness from the coronavirus.','Have you had a COVID-19 vaccine?','D'],
+['illness','measles','MEE-zuls','កញ្ជ្រឹល','kân-chrœl','A spreading illness with fever and a rash.','Measles spreads very easily.','W'],
+['illness','dengue fever','DENG-gay FEE-ver','គ្រុនឈាម','krun chhiem','A fever from mosquitoes, with pain behind the eyes.','Dengue fever is common in Cambodia.','W','Many patients know គ្រុនឈាម from home. Do not mix it with malaria, គ្រុនចាញ់.'],
+['illness','malaria','muh-LAIR-ee-uh','ជំងឺគ្រុនចាញ់','chum-ngeu krun canh','A fever illness from mosquitoes.','Did you ever have malaria in Cambodia?','W'],
+['illness','HIV','aych-eye-VEE','មេរោគអេដស៍','mé-rouk éts','The virus that causes AIDS.','The HIV test is confidential.','W','Say the test result only to the patient. Do not say it to family in the room.'],
+['illness','shingles','SHING-guls','រើម','rœm','A painful rash in one stripe on the body.','Shingles comes from the chickenpox virus.','W'],
+['illness','gout','gowt','ជំងឺហ្គោដ','chum-ngeu gaot','Sudden pain and swelling, often in the big toe.','Gout gets worse with some foods.','D'],
+['illness','migraine','MY-grayn','ឈឺក្បាលប្រកាំង','chheu kbal prâ-kang','A strong headache, often on one side, with light hurting the eyes.','How many migraines do you get in a month?','D'],
+['illness','cataract','KAT-uh-rakt','ភ្នែកឡើងបាយ','phnêk laeng bay','A clouding of the lens that blurs the sight.','The cataract can be removed with surgery.','D','Do not use ទឹកធ្លាក់. That is a waterfall.'],
+['illness','glaucoma','glaw-KOH-muh','ជំងឺដក់ទឹកក្នុងភ្នែក','chum-ngeu dâk tœk knong phnêk','Pressure inside the eye that damages the sight.','Glaucoma has no early signs.','D'],
+['illness','hernia','HUR-nee-uh','ក្លន','klân','A part of the inside pushing through a weak spot.','The hernia needs surgery.','W'],
+['illness','gallstones','GAWL-stohnz','គ្រួសក្នុងថង់ទឹកប្រមាត់','kruoh knong thông tœk prâ-mat','Hard stones in the gallbladder.','The gallstones are causing the pain.','D'],
+['illness','jaundice','JAWN-dis','ជម្ងឺលឿង','chum-ngeu leuong','Yellow skin and eyes from a liver problem.','The baby has jaundice.','D'],
+['illness','eczema','EG-zuh-muh','ជំងឺកន្ទួលរមាស់','chum-ngeu kân-tuol rô-moah','Dry, itchy, red patches on the skin.','Eczema is not catching.','D'],
+['illness','chickenpox','CHIK-en-poks','អុតស្វាយ','ot svay','A spreading illness with itchy blisters.','Has she had chickenpox before?','D'],
 /* Tests */
 ['test','blood test','BLUD test','តេស្តឈាម','tes chheam','Taking a little blood to look for problems.','We need a blood test before we can tell you more.','K'],
 ['test','urine sample','YOOR-in SAM-pul','សំណាកទឹកនោម','sâm-nak teuk noum','A little urine in a cup, for testing.','Please give us a urine sample in this cup.','D'],
@@ -438,7 +514,16 @@ const ROWS = [
 ['test','test results','TEST rih-ZULTS','លទ្ធផលតេស្ត','lot-tha-phâl tes','What the test showed.','Your test results will be ready in three days.','K'],
 ['test','positive','POZ-ih-tiv','វិជ្ជមាន','vich-chea-mean','The test found what it was looking for.','The test is positive for hepatitis B.','K','A patient may hear វិជ្ជមាន as good news. Say what was found, just as the doctor said it.'],
 ['test','negative','NEG-uh-tiv','អវិជ្ជមាន','a-vich-chea-mean','The test did not find what it was looking for.','Your test is negative, so we did not find the virus.','K','One small sound at the front, អ, changes positive to negative. Say it clearly.'],
-
+['test','CT scan','see-TEE skan','ការថតស្កេន','kar thât skén','A detailed picture made with many X-rays.','The CT scan takes about ten minutes.','D'],
+['test','stool sample','stool SAM-pul','សំណាកលាមក','sâm-nak lia-mok','A small amount of your waste for testing.','We need a stool sample.','D','Say it plainly and without shame. Patients often refuse because they are embarrassed.'],
+['test','throat swab','throht swob','ការយកសំណាកបំពង់ក','kar yôk sâm-nak bâm-pông kâ','Rubbing a stick at the back of the throat to test it.','The throat swab is quick.','D'],
+['test','pap smear','pap smeer','ការធ្វើតេស្តមាត់ស្បូន','kar thveu tést moat sboun','A test of the neck of the womb for early cancer.','You are due for a pap smear.','D','Many Khmer women have never had one. Explain what is done, not just the name.'],
+['test','A1C','ay-wun-SEE','តេស្តជាតិស្ករបីខែ','tést cheat skâ bei khae','A blood test showing your sugar over three months.','Your A1C is a little high.','D'],
+['test','allergy test','AL-er-jee test','ការធ្វើតេស្តអាលែកហ្ស៊ី','kar thveu tést aa-lêk-zi','A test for what your body reacts to.','The allergy test is on your arm.','D'],
+['test','stress test','stres test','តេស្តបេះដូងពេលហាត់ប្រាណ','tést beh dong pel hat pran','A heart test done while you walk fast.','The stress test checks the heart while you move.','D'],
+['test','endoscopy','en-DOS-koh-pee','ការឆ្លុះក្រពះ','kar chhloh krâ-pĕəh','Looking inside with a camera on a tube.','The endoscopy will show the ulcer.','D'],
+['test','screening','SKREE-ning','ការពិនិត្យរកជំងឺ','kar pi-nit rôk chum-ngeu','A test for people with no signs yet, to catch illness early.','This is a screening, not a treatment.','D'],
+['test','fasting','FAS-ting','ការតមអាហារ','kar tâm aa-ha','Eating and drinking nothing before a test.','Fasting means no food for eight hours. Water is fine.','D','Always say whether water is allowed. Patients often stop water too.'],
 /* Treatment */
 ['treat','prescription','prih-SKRIP-shun','វេជ្ជបញ្ជា','véch-chea banh-chea','A doctor’s order for medicine.','Take this prescription to the pharmacy.','H'],
 ['treat','refill','REE-fil','ការបើកថ្នាំបន្ថែម','kar baeuk thnam bân-thaem','Getting more of the same medicine.','You have two refills left.','H'],
@@ -461,7 +546,21 @@ const ROWS = [
 ['treat','blood transfusion','BLUD trans-FYOO-zhun','ការបញ្ចូលឈាម','kar banh-choul chheam','Getting blood from another person.','Do you agree to a blood transfusion if you need one?','D'],
 ['treat','chemotherapy','kee-moh-THAIR-uh-pee','វិធីព្យាបាលគីម៉ូ','vi-thi pyea-bal ki-mo','Strong medicine that kills cancer cells. Often called chemo.','Chemotherapy can make your hair fall out.','H','',{alt:['chemo']}],
 ['treat','physical therapy','FIZ-ih-kul THAIR-uh-pee','ការព្យាបាលដោយចលនា','kar pyea-bal daoy cha-la-na','Exercises and movement that help you heal.','Physical therapy will help you walk again.','H'],
-
+['treat','inhaler','in-HAY-ler','ថ្នាំស្រូបខ្យល់','thnam sroub khyâl','A small device you breathe medicine from.','Use the inhaler twice a day.','D'],
+['treat','eye drops','eye drops','ថ្នាំដក់ភ្នែក','thnam dâk phnêk','Liquid medicine you put in the eye.','Two drops in each eye at night.','D'],
+['treat','ointment','OYNT-ment','ថ្នាំលាប','thnam liep','A thick medicine you rub on the skin.','Put the ointment on twice a day.','W'],
+['treat','tablet','TAB-let','ថ្នាំគ្រាប់','thnam kroap','A hard, flat piece of medicine you swallow.','Take one tablet in the morning.','D'],
+['treat','capsule','KAP-sool','ថ្នាំកន្សោម','thnam kân-saom','Medicine in a small shell you swallow whole.','Swallow the capsule whole. Do not open it.','D'],
+['treat','oxygen','OK-sih-jen','អុកស៊ីហ្សែន','ok-si-zaen','The gas given through a tube in the nose.','We will give you a little oxygen.','W'],
+['treat','catheter','KATH-uh-ter','បំពង់បូម','bâm-pông boum','A thin tube put in the body to drain or give fluid.','The catheter drains the bladder.','W'],
+['treat','cast','kast','ស្នាបបាយអ','snab bay â','The hard cover that holds a broken bone still.','The cast stays on for six weeks.','D'],
+['treat','crutches','KRUCH-ez','ឈើច្រត់ក្លៀក','chheu crât kliek','Sticks under the arms to walk without using a leg.','Use the crutches for two weeks.','D'],
+['treat','wheelchair','WEEL-chair','រទេះជនពិការ','rô-teh choun pi-ka','A chair with wheels for someone who cannot walk.','We will bring a wheelchair to the door.','W'],
+['treat','bandage','BAN-dij','បង់រុំមុខរបួស','bâng rum mukh rô-buoh','Cloth wrapped around a wound.','Change the bandage every day.','D','ប៉ង់សឺម៉ង់ is the old French-based word and older people may know it.'],
+['treat','steroid','STAIR-oyd','ស្តេរ៉ូអ៊ីត','sdé-rou-it','A strong medicine that brings swelling down.','The steroid will reduce the swelling.','W'],
+['treat','over the counter','OH-ver the KOWN-ter','ថ្នាំលក់ដោយឥតវេជ្ជបញ្ជា','thnam lôk daoy œt vêch-châ bân-chea','Medicine you can buy without a prescription.','You can buy this over the counter.','D'],
+['treat','as needed','as NEE-ded','ពេលចាំបាច់','pel cham-bach','Take it only when you have the problem.','This one is as needed, not every day.','D','A common and dangerous mix-up. Say clearly: only when you need it.'],
+['treat','radiation therapy','ray-dee-AY-shun THAIR-uh-pee','ការព្យាបាលដោយកាំរស្មី','kar pyia-bal daoy kam-rô-smei','Treating cancer with strong rays.','Radiation therapy is five days a week.','D','Do not say only កាំរស្មី. On its own it means a ray of light.'],
 /* Pregnancy */
 ['preg','pregnant','PREG-nunt','មានផ្ទៃពោះ','mean phtey puoh','Having a baby growing inside.','Could you be pregnant?','H','មានគភ៌ is the more formal word.',{also:'មានគភ៌'}],
 ['preg','period','PEER-ee-ud','មករដូវ','mok rô-dov','Monthly bleeding from the uterus.','When was the first day of your last period?','K'],
@@ -478,7 +577,16 @@ const ROWS = [
 ['preg','premature baby','pree-muh-CHOOR BAY-bee','ទារកកើតមិនគ្រប់ខែ','tea-rôk kaeut min krub khae','A baby born too early, before 37 weeks.','A premature baby may need extra care.','K'],
 ['preg','preeclampsia','pree-ih-KLAMP-see-uh','ជំងឺក្រឡាភ្លើងមុនពេលសម្រាលកូន','chum-ngeu krâ-la phleung mun pél sâm-ral koun','Dangerous high blood pressure during pregnancy.','A bad headache can be a sign of preeclampsia.','N','ក្រឡាភ្លើង is the Khmer name for eclampsia, seizures around birth.'],
 ['preg','birth control','BURTH kun-trohl','ការពន្យារកំណើត','kar pun-yea kâm-naeut','Ways to keep from getting pregnant.','Which kind of birth control do you use?','K','The handbook uses ការបង្ការមានកូន.',{also:'ការបង្ការមានកូន'}],
-
+['preg','trimester','try-MES-ter','ត្រីមាស','trei-meah','One of the three three-month parts of a pregnancy.','You are in the second trimester.','W'],
+['preg','morning sickness','MOR-ning SIK-ness','ចង្អោរពេលមានផ្ទៃពោះ','châng-aor pel mean phtey puoh','Feeling sick and throwing up early in pregnancy.','Morning sickness can happen at any hour.','D'],
+['preg','water broke','WAW-ter brohk','ទឹកភ្លោះបែក','tœk phloh baek','The bag of fluid around the baby has opened.','When did your water break?','D'],
+['preg','placenta','pluh-SEN-tuh','សុក','sok','The organ that feeds the baby in the womb.','The placenta is in a normal position.','W'],
+['preg','umbilical cord','um-BIL-ih-kul kord','ទងផ្ចិត','tông phcĕt','The cord joining the baby to the placenta.','We will cut the umbilical cord.','W'],
+['preg','postpartum','pohst-PAR-tum','ក្រោយសម្រាល','kraoy sâm-ral','The time just after giving birth.','Your postpartum visit is in six weeks.','D'],
+['preg','stillbirth','STIL-berth','ការសម្រាលកូនស្លាប់','kar sâm-ral koun slap','A baby born with no life.','Say this gently and exactly as the doctor said it.','D','Do not soften or skip it. Say what the doctor said, then stop and let the family speak.'],
+['preg','condom','KON-dum','ស្រោមអនាម័យ','sraom a-naa-may','A cover worn during sex to stop pregnancy and infection.','Condoms are free at the front desk.','W','Use ស្រោមអនាម័យ, the clinic word. The other word is crude.'],
+['preg','infertility','in-fer-TIL-ih-tee','ភាពគ្មានកូន','pheap kmean koun','Not being able to get pregnant.','We can test both of you for infertility.','D','A heavy subject in Khmer families. Keep your voice flat and let them react.'],
+['preg','twins','twinz','កូនភ្លោះ','koun phloh','Two babies from one pregnancy.','The ultrasound shows twins.','D'],
 /* Emergency */
 ['emerg','emergency room','ih-MUR-jun-see room','បន្ទប់សង្គ្រោះបន្ទាន់','bân-tub sâng-kruoh bân-toan','The part of the hospital for life-threatening problems.','Go to the emergency room if the pain gets worse.','H'],
 ['emerg','urgent care','UR-junt kair','ការថែទាំបន្ទាន់','kar thae-toam bân-toan','Same-day care for a problem that is not life-threatening.','Urgent care is open until nine tonight.','H','Not the same as emergency care (អាសន្ន). Sending someone to the wrong place costs time.'],
@@ -494,7 +602,15 @@ const ROWS = [
 ['emerg','choking','CHOH-king','ឈ្លក់','chhluok','Something blocks the throat and air cannot get in.','The baby is choking on a piece of food.','K'],
 ['emerg','poisoning','POY-zuh-ning','ការពុល','kar pul','Getting sick from something harmful you ate, drank or breathed.','Food poisoning can cause vomiting and diarrhea.','K'],
 ['emerg','overdose','OH-ver-dohs','លេបឱសថលើសកម្រិត','léb ao-sâth leuh kâm-ret','Taking too much medicine or drugs.','This may be an overdose. How many pills did she take?','H'],
-
+['emerg','CPR','see-pee-AR','ការសង្គ្រោះបេះដូងនិងសួត','kar sâng-kruoh beh dong ning suot','Pressing the chest to keep the blood moving when the heart stops.','The neighbour started CPR right away.','D'],
+['emerg','stretcher','STRECH-er','គ្រែស្នែង','krê snaeng','The flat bed used to carry someone.','They brought him in on a stretcher.','W'],
+['emerg','concussion','kun-KUSH-un','ការរំញ័រខួរក្បាល','kar rum-nhô khuo kbal','A head knock that shakes the brain.','Watch him tonight for signs of concussion.','D'],
+['emerg','sprain','sprayn','ការគ្រេចសរសៃ','kar kréch sâ-sai','A twisted joint with stretched or torn bands.','It is a sprain, not a break.','D'],
+['emerg','heat stroke','heet strohk','ការដាច់ខ្យល់ដោយកំដៅ','kar dach khyâl daoy kâm-dau','The body getting dangerously hot.','Heat stroke can happen at work outside.','D'],
+['emerg','drowning','DROW-ning','ការលង់ទឹក','kar lông tœk','Breathing in water and not being able to breathe.','How long was the child under the water?','D'],
+['emerg','snake bite','snayk byt','ការចឹកដោយពស់','kar chœk daoy pôh','A bite from a snake.','Do you know what the snake looked like?','D'],
+['emerg','car accident','kar AK-sih-dent','គ្រោះថ្នាក់ចរាចរណ៍','krouh thnak châ-ra-châ','A crash on the road.','Was anyone else hurt in the car accident?','D'],
+['emerg','call 911','kawl nyn-wun-WUN','ហៅ ៩១១','hau pram-buon muoy muoy','Phone for the ambulance, fire or police.','If it happens again, call 911.','D','Say the digits one at a time. Many patients have never called it and fear the cost or the police.'],
 /* Mental health */
 ['mind','depression','dih-PRESH-un','ជំងឺធ្លាក់ទឹកចិត្ត','chum-ngeu thleak teuk chet','A deep sadness that lasts and makes daily life hard.','Depression is an illness, and it can be treated.','N'],
 ['mind','anxiety','ang-ZY-uh-tee','ការថប់បារម្ភ','kar thâb ba-râm','Strong worry or fear that is hard to stop.','Does your anxiety keep you from sleeping?','K'],
@@ -506,7 +622,14 @@ const ROWS = [
 ['mind','counseling','KOWN-suh-ling','ការប្រឹក្សា','kar preuk-sa','Talking with a trained person about your problems.','Counseling can help you feel less alone.','H'],
 ['mind','psychiatrist','sy-KY-uh-trist','គ្រូពេទ្យវិកលចរិត','krou pét vi-kâl-cha-rit','A doctor who treats mental illness.','I would like you to see a psychiatrist.','H','វិកលចរិត means “insane,” so this title can scare a patient. គ្រូពេទ្យជំនាញផ្លូវចិត្ត, “doctor for the mind,” is gentler.'],
 ['mind','addiction','uh-DIK-shun','ការញៀន','kar nhien','Not being able to stop using something harmful.','Addiction is a disease, and there is treatment for it.','D'],
-
+['mind','panic attack','PAN-ik uh-TAK','ការភ័យស្លន់ស្លោភ្លាមៗ','kar phey slân-slao phleam-phleam','A sudden rush of fear with a pounding heart.','A panic attack can feel like a heart attack.','D'],
+['mind','PTSD','pee-tee-ess-DEE','ជំងឺតានតឹងក្រោយរបួសផ្លូវចិត្ត','chum-ngeu tan-tœng kraoy rô-buoh phlauv chœt','Lasting fear and bad memories after something terrible.','Many survivors of the Khmer Rouge live with PTSD.','D','Older Khmer patients may describe it as thinking too much or a weak heart. Interpret their words, then the doctor’s.'],
+['mind','bipolar disorder','by-POH-lar dis-OR-der','ជំងឺអារម្មណ៍ឡើងចុះ','chum-ngeu aa-rom laeng choh','An illness with very high and very low moods.','Bipolar disorder is treated with medicine.','D'],
+['mind','schizophrenia','skit-soh-FREE-nee-uh','ជំងឺវិកលចរិត','chum-ngeu vi-kâl châ-rœt','An illness with hearing voices and losing touch with what is real.','Schizophrenia is a medical illness, not a curse.','D','វិកលចរិត is strong and close to “mad.” Keep the doctor’s calm register.'],
+['mind','hallucination','huh-loo-sih-NAY-shun','ការភ្លាំងភ្លាត់','kar phleang phleat','Seeing or hearing what is not there.','Are you having any hallucinations?','D'],
+['mind','grief','greef','ទុក្ខព្រួយ','tuk pruoy','The deep sadness after a death.','Grief has no set length.','D'],
+['mind','support group','suh-PORT groop','ក្រុមជួយទ្រទ្រង់','krom chuoy trô-trông','A meeting of people with the same trouble.','There is a Khmer support group on Saturdays.','D'],
+['mind','memory loss','MEM-oh-ree loss','ការបាត់បង់ការចងចាំ','kar bat bâng kar châng cham','Forgetting more than is normal.','Has the family noticed any memory loss?','D'],
 /* Khmer ideas */
 ['culture','wind attack','WIND uh-TAK','ខ្យល់ចាប់','khyâl chab','Sudden dizziness, a racing heart and fear. In Khmer tradition, wind is rising in the body.','She says she had a wind attack and could not breathe.','N','Also written “khyal attack.” The U.S. psychiatry manual, DSM-5, lists it. Say the words, then let the patient describe it.',{alt:['khyal attack']}],
 ['culture','mute wind','MYOOT wind','ខ្យល់គ','khyâl kô','In Khmer tradition, a very dangerous wind illness.','He says his father died of mute wind.','D','EthnoMed reports that people often use this for a stroke or heart attack. Don’t guess which. Say “mute wind” and let the doctor ask what happened.'],
@@ -514,7 +637,11 @@ const ROWS = [
 ['culture','cupping','KUP-ing','ជប់ខ្យល់','chub khyâl','Warm cups pull on the skin and leave round marks.','The round marks are from cupping.','D'],
 ['culture','thinking too much','THING-king too much','គិតច្រើន','kit chraeun','Worrying over and over until you feel sick.','She says she is thinking too much and cannot sleep.','D','This is often how people describe depression or trauma. Interpret the words. Don’t turn them into a diagnosis.'],
 ['culture','broken courage','BROH-kun KUR-ij','បាក់ស្បាត','bak sbat','Fear that stays after terrible events, such as the Khmer Rouge years.','My mother has had broken courage since the war.','N','Often used for PTSD, but the Cambodian psychiatrist Chhim Sotheara argues it is not the same thing.'],
-
+['culture','traditional healer','truh-DISH-un-ul HEE-ler','គ្រូខ្មែរ','kru khmae','A Khmer healer who uses herbs, water and ritual.','Many patients see a គ្រូខ្មែរ before a doctor.','D','Ask what the healer gave. Some herbs change how medicine works. Do not mock it, or the patient will stop telling you.'],
+['culture','hot and cold foods','hot and kohld foodz','អាហារក្ដៅនិងត្រជាក់','aa-ha kdau ning trâ-cheak','The idea that foods and illnesses are hot or cold and must be balanced.','She will not drink cold water after giving birth.','D','This decides what a patient will eat or refuse in hospital. Say it as the patient says it.'],
+['culture','roasting','ROH-sting','អាំងភ្លើង','ang phleung','Lying by a fire or heat after giving birth, to get the heat back.','She did roasting for a week after the birth.','D','Also called mother roasting. It can cause burns, but saying so bluntly ends the conversation.'],
+['culture','calling the soul','KAW-ling the sohl','ហៅព្រលឹង','hau prô-lœng','A ceremony to call back a spirit that has wandered off, when someone is weak or frightened.','The family wants to call the soul before the surgery.','D'],
+['culture','merit','MAIR-it','បុណ្យ','bon','Good built up by good acts, which many believe shapes health and luck.','He says this illness is from a lack of merit.','D','When a patient explains illness by merit or past lives, interpret it. Do not correct it.'],
 /* Court */
 ['court','lawyer','LOY-er','មេធាវី','mé-thea-vi','A person trained in law who speaks for you. Also called an attorney.','You have the right to speak with a lawyer.','T','',{alt:['attorney']}],
 ['court','judge','juj','ចៅក្រម','chav-krâm','The person who decides in court.','Please stand when the judge comes in.','T'],
@@ -529,7 +656,21 @@ const ROWS = [
 ['court','appeal','uh-PEEL','បណ្តឹងឧទ្ធរណ៍','bân-deung ut-thô','Asking a higher court to look at a decision again.','You can file an appeal if you disagree.','T'],
 ['court','bail','bayl','ប្រាក់ធានា','prak thea-nea','Money paid so a person can wait for court outside jail.','The judge set bail at five thousand dollars.','D'],
 ['court','arrest warrant','uh-REST WOR-unt','ដីកាបង្គាប់ឱ្យចាប់ខ្លួន','dey-ka bâng-koab aoy chab khluon','A judge’s order to arrest someone.','There is an arrest warrant in his name.','T'],
-
+['court','oath','ohth','សបថ','sâ-pâth','A promise to tell the truth, made out loud.','The interpreter takes an oath too.','W','You swear to interpret everything faithfully. That oath is why you may not leave anything out.'],
+['court','plaintiff','PLAYN-tif','ដើមចោទ','daem chaot','The person who brings the case.','The plaintiff is asking for damages.','W'],
+['court','jury','JOOR-ee','គណៈវិនិច្ឆ័យ','kéa-na vi-nich-chhay','The group of citizens who decide the facts.','The jury has twelve people.','W','Cambodia has no jury. Explain it the first time: ordinary people, not judges, who decide what happened.'],
+['court','subpoena','suh-PEE-nuh','ដីកាកោះហៅ','dei-ka kâh hau','A paper ordering you to come to court.','You must come. This is a subpoena.','D','The p is silent.'],
+['court','verdict','VUR-dikt','សាលក្រម','saal krâm','The decision at the end of a case.','The verdict comes today.','W'],
+['court','probation','proh-BAY-shun','ការដាក់ឱ្យសាកល្បង','kar dak aoy sak-lbâng','Staying out of jail under rules and checks.','You are on probation for two years.','D'],
+['court','parole','puh-ROHL','ការដោះលែងមុនកំណត់','kar doh leng mun kâm-nât','Early release from jail under rules.','He is out on parole.','D'],
+['court','custody','KUS-toh-dee','សិទ្ធិថែរក្សាកូន','sœt thae-rôk-sa koun','Who the children live with and who decides for them.','The custody hearing is next month.','D','In jail talk, custody means held by police. Listen for which one is meant.'],
+['court','perjury','PUR-juh-ree','ការស្បថក្លែងក្លាយ','kar sbâth klêng klay','Lying after you swore to tell the truth.','Perjury is a crime.','D'],
+['court','felony','FEL-oh-nee','បទឧក្រិដ្ឋ','bât u-krœt','A serious crime, with more than a year in jail.','This is charged as a felony.','D'],
+['court','misdemeanor','mis-dih-MEE-ner','បទមជ្ឈិម','bât mâch-chhœm','A smaller crime, with less than a year in jail.','It was reduced to a misdemeanor.','D'],
+['court','divorce','dih-VORSS','ការលែងលះ','kar leng leah','The legal end of a marriage.','She has filed for divorce.','W'],
+['court','public defender','PUB-lik dee-FEN-der','មេធាវីការពារក្ដីជាសាធារណៈ','mé-thia-vi kar-pia kdei chea sa-thia-râ-na','A free lawyer given by the court.','A public defender costs you nothing.','D','Patients and defendants often think a free lawyer is worse. Just say what the court said.'],
+['court','restraining order','ree-STRAY-ning OR-der','ដីកាហាមឃាត់','dei-ka ham-khat','A court order to stay away from someone.','The restraining order says he cannot come to the house.','D'],
+['court','objection','ob-JEK-shun','ការជំទាស់','kar chum-toah','A lawyer telling the judge a question is not allowed.','When you hear “objection,” stop and wait.','D','Stop interpreting mid-sentence when this is said, and wait for the judge.'],
 /* Immigration */
 ['imm','immigrant','IM-ih-grunt','ជនអន្តោប្រវេសន៍','chun ân-tao-prâ-vé','A person who moves to live in a new country.','This office helps immigrants with their papers.','R'],
 ['imm','refugee','ref-yoo-JEE','ជនភៀសខ្លួន','chun phieh khluon','A person who had to leave their country to be safe.','My parents came here as refugees.','R'],
@@ -544,7 +685,21 @@ const ROWS = [
 ['imm','sign','syn','ចុះហត្ថលេខា','choh hat-tha-lé-kha','To write your name on a paper.','Do not sign anything you do not understand.','R','The g is silent.'],
 ['imm','passport','PAS-port','លិខិតឆ្លងដែន','li-khet chhlâng daen','The booklet you use to travel between countries.','Bring your passport to the interview.','R'],
 ['imm','fingerprints','FING-ger-prints','ស្នាមម្រាមដៃ','snam mream dai','The marks your fingertips leave.','They will take your fingerprints at the appointment.','D'],
-['imm','interview','IN-ter-vyoo','ការសម្ភាសន៍','kar sâm-pheah','A meeting where an officer asks you questions.','Your interview is on June fourth.','D','',{also:'សម្ភាសន៍'}]
+['imm','interview','IN-ter-vyoo','ការសម្ភាសន៍','kar sâm-pheah','A meeting where an officer asks you questions.','Your interview is on June fourth.','D','',{also:'សម្ភាសន៍'}],
+['imm','green card','green kard','ប័ណ្ណស្នាក់នៅអចិន្ត្រៃយ៍','bân snak nov â-chœn-trey','The card showing you may live and work here for good.','Bring your green card to the interview.','D','It is not green in Khmer. Say what it is: the permanent residence card.'],
+['imm','visa','VEE-zuh','ទិដ្ឋាការ','tœt-thaa-ka','The stamp or paper letting you enter the country.','Your visa expires in March.','W'],
+['imm','work permit','wurk PUR-mit','លិខិតអនុញ្ញាតឱ្យធ្វើការ','li-khœt a-nu-nhat aoy thveu kar','The paper letting you work legally.','The work permit must be renewed every year.','D'],
+['imm','sponsor','SPON-ser','អ្នកធានា','neak thia-nia','The person who promises to support you here.','Your sponsor must sign this form.','D'],
+['imm','petition','puh-TISH-un','ពាក្យសុំ','peak som','The form one person files to bring another.','Your sister filed the petition in 2019.','D'],
+['imm','biometrics','by-oh-MET-riks','ការយកស្នាមម្រាមដៃនិងរូបថត','kar yôk snam mream dai ning rub thât','Taking your fingerprints and photograph.','Your biometrics appointment is on the ninth.','D'],
+['imm','bond','bond','ប្រាក់ធានា','prak thia-nia','Money paid so someone is let out while the case goes on.','The judge set a bond of five thousand dollars.','D'],
+['imm','removal proceedings','ree-MOO-vul proh-SEE-dings','នីតិវិធីបណ្ដេញចេញ','ni-te vi-thi bân-denh chenh','The court case about sending someone out of the country.','You are in removal proceedings.','D','The official words for deportation court. Say them plainly. Do not soften them.'],
+['imm','credible fear','KRED-ih-bul feer','ការភ័យខ្លាចដែលអាចជឿបាន','kar phey khlach dêl ach cheua ban','The first test of whether an asylum claim can go forward.','The officer will decide if you have a credible fear.','D'],
+['imm','A-number','AY num-ber','លេខសម្គាល់ជនបរទេស','lék sâm-kal choun bâ-rô-tés','The nine-digit number on your immigration file.','Write your A-number at the top.','D','Read the digits one by one, and read them back.'],
+['imm','adjustment of status','uh-JUST-ment of STAT-us','ការប្ដូរឋានភាព','kar pdou thaa-na-pheap','Changing from one immigration status to another inside the country.','You can apply for adjustment of status.','D'],
+['imm','overstay','OH-ver-stay','ការស្នាក់នៅលើសកំណត់','kar snak nov leuh kâm-nât','Staying after your visa ran out.','The overstay was three months.','D'],
+['imm','border','BOR-der','ព្រំដែន','prum daen','The line between two countries.','Where did you cross the border?','W'],
+['imm','waiver','WAY-ver','ការលើកលែង','kar leuk leng','An official pardon for something that would block your case.','You may be able to ask for a waiver.','D']
 ];
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const WORDS = ROWS.map(r => ({ id: slug(r[1]), topic: r[0], en: r[1], say: r[2], km: r[3], rom: r[4], mean: r[5], ex: r[6], src: r[7], note: r[8] || '', alt: (r[9] && r[9].alt) || [], also: (r[9] && r[9].also) || '' }));
@@ -1049,6 +1204,29 @@ const ICONS = {
   undo: '<path d="M8 5 4 9l4 4"/><path d="M4 9h10a5.5 5.5 0 0 1 0 11h-4"/>'
 };
 const I = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[n]}</svg>`;
+/* A small burst of hearts over an element, for a right answer. Decoration only:
+   the layer is aria-hidden, so a screen reader still gets the words in .verdict. */
+const HEART = '<svg viewBox="0 0 24 24"><path d="M12 21.1 3.9 13a5 5 0 0 1 7.1-7.1l1 1 1-1A5 5 0 0 1 20.1 13z"/></svg>';
+function hearts(anchor, n = 6) {
+  const box = $('#hearts'); if (!box || !anchor || !anchor.isConnected) return;
+  const r = anchor.getBoundingClientRect();
+  if (!r.width && !r.height) return;
+  for (let i = 0; i < n; i++) {
+    const h = document.createElement('i');
+    const spread = Math.min(r.width, 220);
+    h.style.left = (r.left + r.width / 2 + (Math.random() - 0.5) * spread) + 'px';
+    h.style.top = (r.top + r.height / 2 + (Math.random() - 0.5) * Math.min(r.height, 28)) + 'px';
+    h.style.setProperty('--sz', (13 + Math.random() * 11).toFixed(1) + 'px');
+    h.style.setProperty('--dx', ((Math.random() - 0.5) * 54).toFixed(1) + 'px');
+    h.style.setProperty('--rise', (54 + Math.random() * 46).toFixed(1) + 'px');
+    h.style.setProperty('--rot', ((Math.random() - 0.5) * 36).toFixed(1) + 'deg');
+    h.style.setProperty('--dur', (900 + Math.random() * 500).toFixed(0) + 'ms');
+    h.style.animationDelay = (i * 55) + 'ms';
+    h.innerHTML = HEART;
+    h.addEventListener('animationend', () => h.remove());
+    box.appendChild(h);
+  }
+}
 let toastTimer;
 function toast(msg) {
   const t = $('#toast');
@@ -1423,6 +1601,7 @@ function showResult(key, res, typed) {
   else if (typed && res.level === 'almost') html += '<p>Check the spelling.</p>';
   if (res.level !== 'clear' && c.w && !typed && !mix) html += soundTips(c.w).map(t => `<p>${esc(t)}</p>`).join('');
   box.innerHTML = html;
+  if (res.level === 'clear') hearts($('.verdict', box) || box);
 }
 /* After "Don't Allow," Safari asks again only once the page has loaded again */
 const micBlocked = why => why === 'not-allowed' && !onClaude && !boxed;
@@ -1702,7 +1881,7 @@ V.practice = () => {
 };
 function runHeard(r, key) {
   const w = WORD[key], res = judge(w.en, r.list, w.alt);
-  if (res.level === 'clear') { run.open = true; run.auto = 'said'; keepRun(); render(); }
+  if (res.level === 'clear') { run.open = true; run.auto = 'said'; keepRun(); render(); hearts($('.verdict.clear')); }
   else showResult(key, res);
 }
 function runDone() {
@@ -1859,7 +2038,11 @@ const ACT = {
   },
   next: () => { run.i++; run.open = run.auto = false; run.undo = null; keepRun(); render(); },
   open: () => { run.open = true; keepRun(); render(); },
-  grade: b => grade(b.dataset.v === '1'),
+  grade: b => {
+    const knew = b.dataset.v === '1', cheered = !!run.auto, at = b.getBoundingClientRect();
+    grade(knew);
+    if (knew && !cheered) hearts({ isConnected: true, getBoundingClientRect: () => at });
+  },
   undo: () => {
     const u = run.undo; if (!u) return;
     S.prog[u.id] = Object.assign({ b: 0, d: 0, n: 0, m: 0 }, u.old, { t: Date.now() }); save();
@@ -1873,7 +2056,12 @@ const ACT = {
   callopen: () => { talk.open = true; keepTalk(); render(); },
   callnext: () => { talk.i++; talk.open = talk.show = false; keepTalk(); render(); },
   ask: () => askClaude(),
-  pick: b => { quiz.pick[quiz.i] = +b.dataset.n; keepQuiz(); render(true); const n = $('[data-act=quiznext]'); if (n) { n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest' }); } },
+  pick: b => {
+    const won = +b.dataset.n === QUIZ[quiz.i][2];
+    quiz.pick[quiz.i] = +b.dataset.n; keepQuiz(); render(true);
+    if (won) hearts($('.choices .good'));
+    const n = $('[data-act=quiznext]'); if (n) { n.focus({ preventScroll: true }); n.scrollIntoView({ block: 'nearest' }); }
+  },
   quiznext: () => {
     quiz.i++; keepQuiz();
     if (quiz.i >= QUIZ.length) { const r = QUIZ.filter((q, i) => quiz.pick[i] === q[2]).length; S.quiz = { best: Math.max(r, S.quiz ? S.quiz.best : 0), t: Date.now() }; save(); }
@@ -1930,7 +2118,7 @@ document.addEventListener('submit', e => {
     const w = WORD[f.dataset.key], a = normEn(text).replace(/ /g, ''), goals = [w.en, ...w.alt].map(x => normEn(x).replace(/ /g, ''));
     const near = Math.min(...goals.map(g => lev(a, g) - (g.length > 5 ? 1 : 0)));
     const other = !goals.includes(a) && otherWord(text, w.id);
-    if (near <= 0 && !other) { run.open = true; run.auto = 'typed'; keepRun(); render(); }
+    if (near <= 0 && !other) { run.open = true; run.auto = 'typed'; keepRun(); render(); hearts($('.verdict.clear')); }
     else showResult(f.dataset.key, { level: !other && Math.max(...goals.map(g => alike(a, g))) >= 0.6 ? 'almost' : 'notyet', heard: text, words: [] }, true);
   } else if (kind === 'call') callHeard({ text });
   else if (kind === 'fix') { const w = WORD[f.dataset.id]; S.fix[w.id] = { km: text === w.km ? '' : text, t: Date.now() }; save(); render(true); toast('Saved. This app now uses your version.'); }
