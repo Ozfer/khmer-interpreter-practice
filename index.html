@@ -1046,6 +1046,7 @@ const iOS27 = iPhone && (/Version\/(2[7-9]|[3-9]\d)\./.test(UA) || !!(window.CSS
 /* A link opened inside Messenger, Facebook or Telegram: the speech check does not work in there */
 const boxed = !onClaude && !navigator.standalone && (/FBAN|FBAV|FB_IAB|Instagram|Messenger|Telegram|MicroMessenger|TikTok|musical_ly|Snapchat|; wv\)| Line\//.test(UA) || (iPhone && !/Safari\//.test(UA)));
 const browserName = iPhone && !/CriOS/.test(UA) ? 'Safari' : 'Chrome';
+const alone = !!navigator.standalone || !!(window.matchMedia && matchMedia('(display-mode: standalone)').matches);   // opened from a Home Screen icon
 let loud = store.get('kip-loud') || 0;
 function quiet() {
   if (synth && (synth.speaking || synth.pending)) synth.cancel();
@@ -1204,7 +1205,7 @@ const MIC_SAYS = {
   none: 'This browser can’t check speech. Open this page in Chrome or Safari, or type your answer.',
   'not-allowed': onClaude
     ? 'The microphone is off. Tap “Say it” again and choose Allow. If that does not help, open this page in Safari or Chrome. It does not work inside the Claude app.'
-    : 'The microphone is blocked for this page. Reload the page and choose Allow. If it does not ask, open the settings next to the web address and allow the microphone.',
+    : 'The microphone is blocked for this page.',
   'audio-capture': 'No microphone was found on this device.',
   network: 'The speech check needs the internet. Check your connection and try again.',
   'no-speech': 'We didn’t hear anything. Hold the phone closer and try again.',
@@ -1212,11 +1213,12 @@ const MIC_SAYS = {
   off: 'The microphone is off for this page. Turn it on in the page’s Permissions menu, or type your answer.',
   busy: 'The speech check is busy. Try again in a minute.',
   quiet: '',
-  stuck: `Still nothing. iPhones can stop hearing after the first try. Wait a minute and try again, or close ${browserName} all the way and open this page again.`,
+  stuck: `Still nothing. iPhones can stop hearing after the first try. Wait a minute and try again, or close ${alone ? 'this app all the way and open it' : browserName + ' all the way and open this page'} again.`,
   failed: 'The speech check stopped. Try again.'
 };
 MIC_SAYS['service-not-allowed'] = iPhone
-  ? `The speech check did not start. If you opened this page from another app, open it in Safari. If you are in ${browserName}: in Settings, open Privacy & Security, then Speech Recognition, and turn on ${browserName}. If it is already on, open General, then Keyboard, and turn on Enable Dictation.`
+  ? alone ? 'The speech check is off for this app. In Settings, open Privacy & Security, then Speech Recognition, and turn it on. If it is already on, open General, then Keyboard, and turn on Enable Dictation. You can also open this page in Safari.'
+  : `The speech check did not start. If you opened this page from another app, open it in Safari. If you are in ${browserName}: in Settings, open Privacy & Security, then Speech Recognition, and turn on ${browserName}. If it is already on, open General, then Keyboard, and turn on Enable Dictation.`
   : 'The speech check is off in this browser. Open this page in Chrome, or type your answer.';
 if (boxed) MIC_SAYS.none = MIC_SAYS['not-allowed'] = MIC_SAYS['service-not-allowed'] = `The speech check does not work inside this app. Open this page in ${browserName}, or type your answer.`;
 
@@ -1272,9 +1274,13 @@ function showResult(key, res, typed) {
   if (res.level !== 'clear' && c.w && !typed && !mix) html += soundTips(c.w).map(t => `<p>${esc(t)}</p>`).join('');
   box.innerHTML = html;
 }
+/* After "Don't Allow," Safari asks again only once the page has loaded again */
+const micBlocked = why => why === 'not-allowed' && !onClaude && !boxed;
+const askAgain = key => `<p>The microphone is blocked for this page. Reload it, then choose Allow.${!alone ? ' If it does not ask, open the settings next to the web address and allow the microphone.' : iPhone ? '' : ' If it does not ask, allow the microphone for this app in your phone’s settings.'}</p><button class="btn sm" style="margin-top:10px" data-act="reload" data-key="${key}">Reload this page</button>`;
 function micFail(key, why) {
   const box = heardBox(key); if (!box) return;
   micOff = why === 'no-speech' ? '' : why;
+  if (micBlocked(why)) { box.innerHTML = askAgain(key); return; }
   const canType = $('[data-form=typed], [data-form=call]'), say = MIC_SAYS[why] || MIC_SAYS.failed;
   box.innerHTML = why === 'quiet' ? '' : `<p>${esc(canType ? say : say.replace(', or type your answer', ''))}</p>`;
 }
@@ -1596,6 +1602,7 @@ const ACT = {
     if (navigator.share) try { return await navigator.share({ title: document.title, url: pageLink() }); } catch (e) { if (e && e.name === 'AbortError') return; }
     ACT.copylink();
   },
+  reload: b => { store.set('kip-mic', { key: b.dataset.key, rec: !b.dataset.key, again: true, t: Date.now(), hash: location.hash }, 'session'); location.reload(); },
   copylink: async () => { try { await navigator.clipboard.writeText(pageLink()); toast('Link copied.'); } catch (e) { toast('The link is ' + pageLink()); } },
   start: () => startRun(todayPlan()),
   startlist: () => {
@@ -1654,7 +1661,10 @@ const ACT = {
       store.del('kip-mic', 'session');
       if (!$(`[data-rec="${key}"]`)) return killRec();
       paintRec(key, true);
-    } catch (e) { toast(e && e.name === 'NotFoundError' ? MIC_SAYS['audio-capture'] : onClaude ? 'The microphone is off. Tap again and choose Allow. If that does not help, open this page in Safari or Chrome.' : boxed ? `Recording does not work inside this app. Open this page in ${browserName}.` : MIC_SAYS['not-allowed']); }
+    } catch (e) {
+      const spot = $(`[data-rec="${key}"]`), none = e && e.name === 'NotFoundError';
+      if (spot && !none && micBlocked('not-allowed')) { spot.innerHTML = `<div>${askAgain('')}</div>`; return; }
+      toast(none ? MIC_SAYS['audio-capture'] : onClaude ? 'The microphone is off. Tap again and choose Allow. If that does not help, open this page in Safari or Chrome.' : boxed ? `Recording does not work inside this app. Open this page in ${browserName}.` : MIC_SAYS['not-allowed']); }
   },
   mine: async b => { dropMic(); const key = b.dataset.key, u = REC[key].keep ? Rec.urls[key] || await Rec.load(key) : MINE[key]; if (u) playUrl(u, b); },
   recdel: async b => { try { await Rec.del(b.dataset.key); } catch (e) {} render(true); },
@@ -1727,8 +1737,8 @@ function start(saved) {
   if (to && !location.hash) { try { history.replaceState(null, '', to); } catch (e) { location.hash = to; } }
   if (!onClaude) $('#tabs [data-act=share]').hidden = false;
   render();
-  if (waiting && waiting.rec) toast('If you allowed the microphone, tap the record button again.');
-  else if (waiting && heardBox(waiting.key)) heardBox(waiting.key).innerHTML = '<p>If you allowed the microphone, tap “Say it” again.</p>';
+  if (waiting && waiting.rec) toast(waiting.again ? 'Tap the record button, then choose Allow.' : 'If you allowed the microphone, tap the record button again.');
+  else if (waiting && heardBox(waiting.key)) heardBox(waiting.key).innerHTML = waiting.again ? '<p>Tap “Say it,” then choose Allow.</p>' : '<p>If you allowed the microphone, tap “Say it” again.</p>';
   store.del('kip-mic', 'session');
   Rec.start().then(() => { if (Rec.keys.size && !document.body.classList.contains('run')) render(true); });
   Cloud.start(); Ask.start(); Dict.start();
