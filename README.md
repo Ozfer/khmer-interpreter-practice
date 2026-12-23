@@ -4,7 +4,8 @@ A free phone web app for Khmer speakers who want paid work as interpreters.
 
 **Open it: https://ozfer.github.io/khmer-interpreter-practice/**
 
-- 327 medical, court and immigration words, with English sound and a speech check
+- 768 words with English sound and a speech check: 271 medical, 245 court, 252 immigration,
+  grouped into 26 topics
 - A Khmer–English dictionary with about 12,000 Khmer words, from Wiktionary
 - 5 practice medical calls
 - Rules of the job, a practice test, and steps to certification and paid work
@@ -15,16 +16,22 @@ This is a small free project and there is plenty to do. If any of it is yours, o
 issue or a pull request at
 <https://github.com/Ozfer/khmer-interpreter-practice/issues>.
 
-- **Khmer speakers.** 114 of the 327 words are drafts that no fluent speaker has checked.
+- **Khmer speakers.** 530 of the 768 words are drafts that no fluent speaker has checked.
+  Most of the court and immigration Khmer is in that pile: printed Khmer legal vocabulary
+  is scarce, so those words lean on a general dictionary and on my own best attempt.
   Open the app, turn on "Only drafts that need a Khmer speaker's check" in the word list,
   and tell me what is wrong. You can also fix a word inside the app and copy out your
   corrections.
+- **Court and immigration interpreters.** There is now a topic on the interpreter's own
+  role in court, and one on rights and red flags in immigration. Both are written from
+  reading, not from years in the booth. If I have the practice wrong, tell me.
 - **Working interpreters.** The job pages cover certification, pay and the rules of the
   job. If something there is out of date or wrong for your state, say so.
 - **Careers advice.** How you actually got hired, what the tests were really like, which
   agencies are worth it, what you wish you had known. That is the part no handbook covers
   and it would help the people using this.
-- **More practice calls.** There are five. Court and immigration have none yet.
+- **More practice calls.** There are five, all medical. Court and immigration have none
+  yet, and now have the vocabulary to support them.
 - **Anything else.** Bugs, wording, accessibility, translations of the app itself.
 
 You do not need to know how to code to help. An issue in plain English is enough.
@@ -39,7 +46,7 @@ The app is one page, `index.html`, and its dictionary, `dictionary.json`. There 
 
 `dictionary.json` comes from [Wiktionary](https://en.wiktionary.org/wiki/Category:Khmer_lemmas), a free dictionary written by volunteers. The Khmer entries (Wiktionary of October 1, 2026) were read with [Wiktextract](https://kaikki.org/dictionary/Khmer/). The Khmer translations on English pages were read on December 23, 2026. The two were then joined, shortened and put into a new format.
 
-51 of the app's own 327 words also take their Khmer from Wiktionary, and are marked as
+76 of the app's own 768 words also take their Khmer from Wiktionary, and are marked as
 such in the app, on the "Where the words came from" page.
 
 That file, and only that file, is under the [Creative Commons Attribution-ShareAlike 4.0 license](https://creativecommons.org/licenses/by-sa/4.0/). You can copy and change it if you credit Wiktionary, say what you changed, and share your version under the same license.
