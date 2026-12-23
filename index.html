@@ -1046,6 +1046,12 @@ const iOS27 = iPhone && (/Version\/(2[7-9]|[3-9]\d)\./.test(UA) || !!(window.CSS
 /* A link opened inside Messenger, Facebook or Telegram: the speech check does not work in there */
 const boxed = !onClaude && !navigator.standalone && (/FBAN|FBAV|FB_IAB|Instagram|Messenger|Telegram|MicroMessenger|TikTok|musical_ly|Snapchat|; wv\)| Line\//.test(UA) || (iPhone && !/Safari\//.test(UA)));
 const browserName = iPhone && !/CriOS/.test(UA) ? 'Safari' : 'Chrome';
+/* Brave, Edge and others copy Chrome's name, so ask for the real one */
+const realChrome = !navigator.brave && !!(navigator.userAgentData && navigator.userAgentData.brands || []).some(b => b.brand === 'Google Chrome');
+const onMac = !iPhone && /Macintosh/.test(UA), onPhone = iPhone || /Android/.test(UA);
+const apple = iPhone || (onMac && !/Chrome\/|Firefox\//.test(UA));   // Safari: Apple does the listening
+const openIn = iPhone ? 'Safari' : onMac ? realChrome ? 'Safari' : apple ? 'Chrome' : 'Chrome or Safari' : realChrome ? 'another browser' : 'Chrome';
+const deskChrome = realChrome && !onPhone;   // checks English and Khmer
 const alone = !!navigator.standalone || !!(window.matchMedia && matchMedia('(display-mode: standalone)').matches);   // opened from a Home Screen icon
 let loud = store.get('kip-loud') || 0;
 function quiet() {
@@ -1109,8 +1115,18 @@ async function playKm(key, text, btn) {
 let mic = null;                                   // the live speech check
 let micOff = '';                                  // why the mic last failed
 let kmEar = true;                                 // false once this browser can't hear Khmer
+let latin = 0;                                    // answers in a row that should be Khmer but came back in English letters
 let misses = 0;                                   // tries in a row where nothing came through
-const kmCheck = () => kmEar && (!iPhone || !!(Dict.d && !Dict.bad));   // Apple's speech service has no Khmer
+const kmCheck = () => kmEar && ((!apple && !earless && !!Ear()) || !!(Dict.d && !Dict.bad));   // Apple's speech service has no Khmer
+/* Brave on a computer has no online speech service. It can listen only after its owner has downloaded Brave's own English one. */
+let earless = false;
+if (navigator.brave && !onPhone) (async () => {
+  const S = await (window.SpeechRecognition || window.webkitSpeechRecognition); let has = '';
+  try { if (S && S.available) has = await S.available({ langs: ['en-US'], processLocally: true }); } catch (e) {}
+  if (has === 'available') return;
+  earless = true;
+  if (here && route().name === 'today') render(true);
+})();
 const inApp = /Electron/i.test(navigator.userAgent);   // the Claude desktop app has no browser speech check
 const Ear = () => inApp ? null : window.SpeechRecognition || window.webkitSpeechRecognition;
 /* Claude's own dictation: works in the Claude desktop app, and backs up the browser's check */
@@ -1167,7 +1183,7 @@ function listen({ lang, long, onLive, onText, onQuiet, onEnd, onFail }) {
   const go = () => {
     if (over) return;
     r = new (Ear())();
-    r.lang = lang; r.interimResults = true; r.maxAlternatives = 5; r.continuous = !!long && !gentle;
+    r.lang = lang; r.interimResults = true; r.maxAlternatives = 5; r.continuous = (!!long || deskChrome) && !gentle;   // one-word mode in Chrome can miss a word when the microphone removes all background noise
     r.onstart = r.onaudiostart = begin;
     r.onresult = e => {
       if (over) return;
@@ -1202,14 +1218,16 @@ function listen({ lang, long, onLive, onText, onQuiet, onEnd, onFail }) {
   settle();
 }
 const MIC_SAYS = {
-  none: 'This browser can’t check speech. Open this page in Chrome or Safari, or type your answer.',
+  none: `The speech check does not work in ${navigator.brave ? 'Brave' : 'this browser'}. Open this page in ${openIn}, or type your answer.`,
   'not-allowed': onClaude
     ? 'The microphone is off. Tap “Say it” again and choose Allow. If that does not help, open this page in Safari or Chrome. It does not work inside the Claude app.'
     : 'The microphone is blocked for this page.',
   'audio-capture': 'No microphone was found on this device.',
-  network: 'The speech check needs the internet. Check your connection and try again.',
-  'no-speech': 'We didn’t hear anything. Hold the phone closer and try again.',
-  khmer: 'This browser can’t check Khmer speech. Say it out loud or record yourself, then compare with the good answer.',
+  network: 'You’re offline, and the speech check needs the internet. Connect, then try again.',
+  silent: `The speech check did not answer. Try again in a minute${onMac ? ', or open this page in ' + openIn : ''}.`,
+  'no-speech': `We didn’t hear anything. ${onPhone ? 'Hold the phone closer' : 'Move closer to the microphone'} and try again.`,
+  khmer: `${iPhone ? 'iPhones and iPads' : 'This browser'} can’t check Khmer speech. Say it out loud or record yourself, then compare with the good answer.${deskChrome ? '' : ' Chrome on a computer can check it.'}`,
+  english: 'We heard English words, not Khmer. Say it again in Khmer.',
   off: 'The microphone is off for this page. Turn it on in the page’s Permissions menu, or type your answer.',
   busy: 'The speech check is busy. Try again in a minute.',
   quiet: '',
@@ -1219,7 +1237,7 @@ const MIC_SAYS = {
 MIC_SAYS['service-not-allowed'] = iPhone
   ? alone ? 'The speech check is off for this app. In Settings, open Privacy & Security, then Speech Recognition, and turn it on. If it is already on, open General, then Keyboard, and turn on Enable Dictation. You can also open this page in Safari.'
   : `The speech check did not start. If you opened this page from another app, open it in Safari. If you are in ${browserName}: in Settings, open Privacy & Security, then Speech Recognition, and turn on ${browserName}. If it is already on, open General, then Keyboard, and turn on Enable Dictation.`
-  : 'The speech check is off in this browser. Open this page in Chrome, or type your answer.';
+  : `The speech check is off in this browser. Open this page in ${openIn}, or type your answer.`;
 if (boxed) MIC_SAYS.none = MIC_SAYS['not-allowed'] = MIC_SAYS['service-not-allowed'] = `The speech check does not work inside this app. Open this page in ${browserName}, or type your answer.`;
 
 /* Each "Say it" button: what it checks and what to do with the result */
@@ -1276,13 +1294,21 @@ function showResult(key, res, typed) {
 }
 /* After "Don't Allow," Safari asks again only once the page has loaded again */
 const micBlocked = why => why === 'not-allowed' && !onClaude && !boxed;
-const askAgain = key => `<p>The microphone is blocked for this page. Reload it, then choose Allow.${!alone ? ' If it does not ask, open the settings next to the web address and allow the microphone.' : iPhone ? '' : ' If it does not ask, allow the microphone for this app in your phone’s settings.'}</p><button class="btn sm" style="margin-top:10px" data-act="reload" data-key="${key}">Reload this page</button>`;
+/* "network" can also mean the browser has no speech service, so look at the connection before blaming it */
+async function online() {
+  if (navigator.onLine === false) return false;
+  if (onClaude) return true;
+  try { await fetch('manifest.webmanifest?t=' + Date.now(), Object.assign({ method: 'HEAD', cache: 'no-store' }, AbortSignal.timeout && { signal: AbortSignal.timeout(4000) })); return true; } catch (e) { return false; }
+}
+const askAgain = key => store.get('kip-again', 'session') && !alone
+  ? `<p>The microphone is still blocked. Open the settings next to the web address and allow it, or open this page in ${openIn}.</p><button class="btn sm" style="margin-top:10px" data-act="copylink">Copy the link</button>`
+  : `<p>The microphone is blocked for this page. Reload it, then choose Allow.${alone && !iPhone ? ' If it does not ask, allow the microphone for this app in your phone’s settings.' : ''}</p><button class="btn sm" style="margin-top:10px" data-act="reload" data-key="${key}">Reload this page</button>`;
 function micFail(key, why) {
   const box = heardBox(key); if (!box) return;
   micOff = why === 'no-speech' ? '' : why;
   if (micBlocked(why)) { box.innerHTML = askAgain(key); return; }
   const canType = $('[data-form=typed], [data-form=call]'), say = MIC_SAYS[why] || MIC_SAYS.failed;
-  box.innerHTML = why === 'quiet' ? '' : `<p>${esc(canType ? say : say.replace(', or type your answer', ''))}</p>`;
+  box.innerHTML = why === 'quiet' ? '' : `<p>${esc(canType ? say : say.replace(', or type your answer', ''))}</p>${!onClaude && (why === 'none' || /^Open this page in|\. Open this page in/.test(say)) ? '<button class="btn sm" style="margin-top:10px" data-act="copylink">Copy the link</button>' : ''}`;
 }
 /* On iOS 27 a pause ends the try, so a long answer can be said in pieces */
 let said = { key: '', text: '' };
@@ -1296,10 +1322,10 @@ function doSay(key, more) {
   const c = SAY[key];
   if (mic) { mic.stop(); return; }
   if (!more) said = { key: '', text: '' };
-  const viaClaude = Dict.d && !Dict.bad && (!Ear() || micOff === 'not-allowed' || (iPhone && c.lang === 'km'));
-  if (!Ear() && !viaClaude) return micFail(key, inApp ? 'not-allowed' : 'none');
+  const viaClaude = Dict.d && !Dict.bad && (!Ear() || earless || micOff === 'not-allowed' || (apple && c.lang === 'km'));
   const khmer = c.lang === 'km';
   if (khmer && !kmCheck()) return micFail(key, 'khmer');
+  if ((!Ear() || earless) && !viaClaude) return micFail(key, inApp && onClaude ? 'not-allowed' : 'none');
   const gentle = iOS27 && !viaClaude && !khmer;
   if (taker) taker.stop();
   quiet();
@@ -1307,16 +1333,20 @@ function doSay(key, more) {
   micFace(key, false, true);
   let live = false, me = null;
   const line = t => { const b = heardBox(key); if (b) b.innerHTML = `<p class="soft">${t}</p>`; };
-  const slow = setTimeout(() => { if (!live && me && mic === me) line('If your phone asks, tap Allow.'); }, gentle ? 3500 : 700);
+  const slow = setTimeout(() => { if (!live && me && mic === me) line(onPhone ? 'If your phone asks, tap Allow.' : 'If your browser asks, choose Allow.'); }, gentle ? 3500 : 700);
   line(gentle ? 'Wait for “your turn.”' : '&nbsp;');
   (viaClaude ? dictate : listen)({
     lang: khmer ? 'km-KH' : 'en-US', long: !!c.long,
-    onLive() { live = true; clearTimeout(slow); micFace(key, true); line(!gentle ? 'Say it now. Tap again when you finish.' : c.long ? 'Say it now. It stops when you pause.' : 'Say it now.'); },
+    onLive() { live = true; clearTimeout(slow); store.del('kip-again', 'session'); micFace(key, true); line(!gentle ? 'Say it now. Tap again when you finish.' : c.long ? 'Say it now. It stops when you pause.' : 'Say it now.'); },
     onQuiet() { line('We can’t hear you yet. Say it a little louder.'); },
     onText(t) { const b = heardBox(key); if (b && t) { b.innerHTML = '<p></p>'; b.firstChild.textContent = t + ' …'; } },
     onEnd(r) {
       clearTimeout(slow); store.del('kip-mic', 'session'); micOff = ''; misses = 0; micFace(key, false);
-      if (khmer && !isKhmer(r.text)) { kmEar = false; return micFail(key, 'khmer'); }
+      if (khmer && !isKhmer(r.text)) {
+        if (deskChrome || ++latin < 2) return micFail(key, 'english');
+        kmEar = false; return micFail(key, 'khmer');
+      }
+      if (khmer) latin = 0;
       if (gentle && c.long && c.done) return piece(key, r.text);
       if (c.done) return c.done(r, key);
       showResult(key, judge(c.target, r.list, c.alt));
@@ -1327,6 +1357,16 @@ function doSay(key, more) {
       micFace(key, false);
       if (khmer && /language|service|failed|bad-grammar/.test(why)) { kmEar = false; why = 'khmer'; }
       if (why === 'no-speech') misses++;
+      if (why === 'network') {
+        line('Checking your connection.');
+        online().then(ok => {
+          if (mic) return;
+          if (ok && khmer && !realChrome) kmEar = false;
+          micFail(key, !ok ? 'network' : realChrome || apple ? 'silent' : khmer ? 'khmer' : 'none');
+        });
+        return;
+      }
+      if (!apple && !realChrome && /language-not-supported|service-not-allowed/.test(why)) why = 'none';
       if (iPhone && (why === 'audio-capture' || (why === 'no-speech' && misses > 1))) why = 'stuck';
       micFail(key, why);
     }
@@ -1377,6 +1417,7 @@ V.today = () => {
   const call = nextCall();
   return `<div class="hero cloth fringe"><div><p class="moul" lang="km">រៀនបកប្រែ</p><p>Khmer interpreter practice</p></div></div>
   ${boxed ? `<section class="tip" style="margin-top:26px"><b>Open this page in ${browserName}</b> You are inside another app, so the speech check may not work here. Open the menu and choose ${iPhone ? '“Open in Safari,”' : '“Open in browser,”'} or <button class="link inline" data-act="copylink">copy the link</button> and paste it into ${browserName}.</section>` : ''}
+  ${!onClaude && !boxed && (earless || !Ear()) ? `<section class="tip" style="margin-top:26px"><b>Open this page in ${iPhone ? 'Safari' : 'Chrome'}</b> The speech check does not work in ${navigator.brave ? 'Brave' : 'this browser'}. <button class="link inline" data-act="copylink">Copy the link</button> and paste it into ${iPhone ? 'Safari' : 'Chrome'}.${onMac ? ' Safari works too, but only for English.' : ''}</section>` : ''}
   <section class="start"><h1 tabindex="-1">${title}</h1><p>${sub}</p>
     ${r || n ? `<button class="btn main wide" data-act="start">Start practice ${km('ចាប់ផ្តើម')}</button>` : `<a class="btn main wide" href="#words">Choose words to practice</a>`}</section>
   <fieldset class="fields"><legend>Choose a field ${`<span class="k" lang="km" style="font-weight:400">ជ្រើសរើសផ្នែក</span>`}</legend><div class="opts">
@@ -1491,7 +1532,7 @@ V.call = id => {
     ? `<p class="what">The ${t.who.toLowerCase()} says in English</p><div class="tools two" style="margin-top:8px"><button class="btn main" data-act="speak" data-text="${esc(t.x)}">${I('speaker')}Play</button><button class="btn" data-act="speak" data-rate="0.65" data-text="${esc(t.x)}">Slow</button></div>
        ${talk.show || open || !synth ? `<p class="line">${esc(t.x)}</p>` : '<button class="link" data-act="showline">Show the words</button>'}`
     : `<p class="what">The ${t.who.toLowerCase()} says in Khmer</p>${canHearKm(kmKey) ? `<div class="tools one" style="margin-top:8px"><button class="btn main" data-act="speakkm" data-key="${kmKey}" data-text="${esc(t.x)}">${I('speaker')}Play</button></div>` : ''}<p class="line" lang="km">${esc(t.x)}</p>${recBlock(kmKey, { keep: true, label: 'Record this line, to hear it next time' })}`;
-  const say = (toKm && !kmCheck() ? '<p>Say it out loud. This browser can’t check Khmer speech, so record yourself or just compare with the good answer.</p>'
+  const say = (toKm && !kmCheck() ? `<p>Say it out loud, then compare with the good answer. ${iPhone ? 'iPhones and iPads' : 'This browser'} can’t check Khmer speech.${deskChrome ? '' : ' Chrome on a computer can.'}</p>`
     : sayBlock(key, { hear: false, lang: toKm ? 'km' : 'en', long: true, rec: false, done: callHeard }))
     + `<div class="row">${toKm ? recBlock('me-' + key, { label: 'Record yourself' }) : ''}<button class="link" data-act="typeopen">Type it instead</button></div>
       <form data-form="call" id="typebox"${txt && !open ? '' : ' hidden'} style="margin-top:6px"><textarea class="inp" name="t" ${toKm ? 'lang="km"' : ''} aria-label="What you said in ${toKm ? 'Khmer' : 'English'}" placeholder="${toKm ? 'Type your Khmer' : 'Type your English'}">${esc(txt)}</textarea><button class="btn sm" style="margin-top:8px">Check</button></form>`;
@@ -1602,7 +1643,7 @@ const ACT = {
     if (navigator.share) try { return await navigator.share({ title: document.title, url: pageLink() }); } catch (e) { if (e && e.name === 'AbortError') return; }
     ACT.copylink();
   },
-  reload: b => { store.set('kip-mic', { key: b.dataset.key, rec: !b.dataset.key, again: true, t: Date.now(), hash: location.hash }, 'session'); location.reload(); },
+  reload: b => { store.set('kip-again', 1, 'session'); store.set('kip-mic', { key: b.dataset.key, rec: !b.dataset.key, again: true, t: Date.now(), hash: location.hash }, 'session'); location.reload(); },
   copylink: async () => { try { await navigator.clipboard.writeText(pageLink()); toast('Link copied.'); } catch (e) { toast('The link is ' + pageLink()); } },
   start: () => startRun(todayPlan()),
   startlist: () => {

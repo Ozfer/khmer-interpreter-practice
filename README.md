@@ -8,7 +8,7 @@ A free phone web app for Khmer speakers who want paid work as interpreters.
 - 5 practice medical calls
 - Rules of the job, a practice test, and steps to certification and paid work
 
-The speech check needs Safari on an iPhone, or Chrome on Android or a computer. Progress and recordings stay on your own device.
+The speech check needs Safari on an iPhone, Chrome on Android, or Chrome or Safari on a computer. It does not work in Brave on a computer, or inside apps like Messenger and Facebook. Chrome on a computer can also check Khmer speech. Safari and iPhones check English only. Progress and recordings stay on your own device.
 
 This is for practice only, not for use during a real medical visit. Some of the Khmer is a draft and is marked that way in the app. If you see a mistake, please open an issue.
 
