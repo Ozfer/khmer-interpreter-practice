@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Khmer interpreter practice</title>
-<meta name="description" content="Free practice for Khmer speakers who want paid work as interpreters: 179 medical, court and immigration words with sound and a speech check, practice calls, and steps to paid work.">
+<meta name="description" content="Free practice for Khmer speakers who want paid work as interpreters: 179 medical, court and immigration words with sound and a speech check, a Khmer dictionary, practice calls, and steps to paid work.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#b3122d">
 <link rel="canonical" href="https://ozfer.github.io/khmer-interpreter-practice/">
@@ -77,7 +77,7 @@ svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width:
 /* Page frame */
 #app { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
 #view { flex: 1 0 auto; width: 100%; max-width: 720px; margin: 0 auto; padding: 0 max(20px, env(safe-area-inset-right)) 32px max(20px, env(safe-area-inset-left)); display: flex; flex-direction: column; }
-#tabs { position: sticky; bottom: 0; z-index: 5; display: grid; grid-template-columns: repeat(4, 1fr); background: var(--sheet); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+#tabs { position: sticky; bottom: 0; z-index: 5; display: grid; grid-template-columns: repeat(5, 1fr); background: var(--sheet); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
 #tabs a { min-height: 66px; padding: 7px 2px 5px; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--soft); text-decoration: none; font-size: 14px; line-height: 1.2; font-weight: 600; }
 #tabs small { font-size: 13px; font-weight: 400; line-height: 1.5; }
 #tabs a[aria-current=page] { color: var(--khmer); }
@@ -141,6 +141,10 @@ body.run #tabs { display: none; }
 .list .item b { display: block; font-size: 18px; line-height: 1.35; }
 .list .item .k { display: block; font-size: 17px; }
 .list a.item:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.list .item b.k { font-size: 20px; line-height: 1.6; }
+.gist { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.45; }
+.found { margin: 0 0 8px; }
+.list + .found, .list + h2 { margin-top: 26px; }
 .go { color: var(--soft); }
 .pips { display: inline-flex; gap: 3px; margin-right: 6px; }
 .pips i { width: 8px; height: 8px; background: var(--line); }
@@ -197,6 +201,10 @@ summary::before { content: ""; width: 8px; height: 8px; margin: 0 12px 0 4px; bo
 .kmword.mid { font-size: 26px; } .kmword.min { font-size: 22px; }
 .rom { color: var(--soft); margin-top: 0; }
 .mean { font-size: 19px; line-height: 1.45; }
+.also { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.senses { list-style: none; border-top: 1px solid var(--line); margin-top: 10px; }
+.senses li { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-height: 56px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 18px; line-height: 1.45; }
+.senses small { display: block; font-size: 15px; color: var(--soft); }
 .ex { display: flex; align-items: center; gap: 4px; justify-content: space-between; }
 .ex mark { background: none; color: inherit; font-weight: 700; }
 .tip { padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 10px; font-size: 16px; }
@@ -250,6 +258,7 @@ body:not(.run) .foot { bottom: calc(66px + env(safe-area-inset-bottom)); padding
 #toast { position: fixed; z-index: 20; left: 16px; right: 16px; bottom: calc(92px + env(safe-area-inset-bottom)); display: flex; justify-content: center; pointer-events: none; }
 #toast div { pointer-events: auto; background: var(--ink); color: var(--ground); padding: 12px 18px; border-radius: 10px; font-size: 16px; line-height: 1.4; max-width: 460px; box-shadow: 0 8px 24px var(--lift); }
 
+@media (max-width: 380px) { #tabs a { font-size: 13px; } }
 @media (max-width: 350px) {
   .tools { grid-template-columns: 1fr 1fr; } .tools .mic { grid-column: 1 / -1; }
   .fields .opts { grid-template-columns: 1fr; }
@@ -266,15 +275,15 @@ body:not(.run) .foot { bottom: calc(66px + env(safe-area-inset-bottom)); padding
   #app { flex-direction: row-reverse; }
   #view { flex: 1 1 auto; }
   body:not(.run) .foot { bottom: 0; }
-  #tabs { top: 0; bottom: auto; height: 100vh; width: 212px; flex: none; grid-template-columns: 1fr; align-content: start; gap: 4px; padding: 28px 14px; border-top: 0; border-right: 1px solid var(--line); }
+  #tabs { top: 0; bottom: auto; height: 100vh; width: 236px; flex: none; grid-template-columns: 1fr; align-content: start; gap: 4px; padding: 28px 14px; border-top: 0; border-right: 1px solid var(--line); }
   #tabs a, #tabs button { flex-direction: row; justify-content: flex-start; gap: 12px; min-height: 52px; padding: 6px 12px; font-size: 17px; border-radius: 10px; }
-  #tabs { grid-template-rows: repeat(4, auto) 1fr; }
+  #tabs { grid-template-rows: repeat(5, auto) 1fr; }
   #tabs claude-share:not([hidden]) { display: block; align-self: end; }
   #tabs > button { align-self: end; }
   #tabs button { display: flex; align-items: center; width: 100%; border: 0; background: none; color: var(--soft); font-weight: 600; line-height: 1.2; cursor: pointer; }
   #tabs button:hover { background: var(--ground); }
   .here:not([hidden]) { display: none; }
-  #tabs small { margin-left: auto; }
+  #tabs small { margin-left: auto; white-space: nowrap; }
   #tabs a[aria-current=page] { background: var(--ground); }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -289,6 +298,7 @@ body:not(.run) .foot { bottom: calc(66px + env(safe-area-inset-bottom)); padding
   <nav id="tabs" aria-label="Main">
     <a href="#today"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg>Today<small lang="km">ថ្ងៃនេះ</small></a>
     <a href="#words"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M8.5 8H15M8.5 12H13M19 18v3H6.5"/></svg>Words<small lang="km">ពាក្យ</small></a>
+    <a href="#dict"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20.5 20.5-5.2-5.2"/></svg>Dictionary<small lang="km">វចនានុក្រម</small></a>
     <a href="#calls"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg>Calls<small lang="km">សន្ទនា</small></a>
     <a href="#job"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>Job<small lang="km">ការងារ</small></a>
     <claude-share hidden><button><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5V20h14v-7.5"/></svg>Share<small lang="km">ចែករំលែក</small></button></claude-share>
@@ -360,7 +370,7 @@ const ROWS = [
 ['symptom','dizzy','DIZ-ee','វិលមុខ','vil muk','Feeling like the room is moving or you may fall.','Do you feel dizzy when you stand up?','V'],
 ['symptom','nausea','NAW-zhuh','ចង្អោរ','châng-ao','Feeling like you need to throw up.','This medicine can cause nausea.','V','Nausea is the feeling. Vomiting (ក្អួត) is when it comes out.'],
 ['symptom','vomiting','VOM-ih-ting','ក្អួត','k-uot','Throwing up.','Have you been vomiting since last night?','V'],
-['symptom','diarrhea','dy-uh-REE-uh','រាគ','reak','Passing loose, watery stool many times.','Have you had diarrhea for more than two days?','V'],
+['symptom','diarrhea','dy-uh-REE-uh','រាគ','reak','Passing loose, watery stool many times.','Have you had diarrhea for more than two days?','V','Health sheets print រាគ. Wiktionary spells it រាក, and lists រាគ as “lust.” The two sound the same, so take care when you write it.',{also:'រាក'}],
 ['symptom','constipation','kon-stih-PAY-shun','ទល់លាមក','tuol lea-mok','When it is hard to pass stool.','Pain medicine can cause constipation.','K'],
 ['symptom','chills','chilz','រងាញាក់','rô-ngea nheak','Feeling cold and shaking, often with a fever.','Do you have a fever or chills?','V'],
 ['symptom','cough','kawf','ក្អក','k-âk','Pushing air out of the lungs with a loud sound.','Do you cough up any blood?','V'],
@@ -379,7 +389,7 @@ const ROWS = [
 ['body','liver','LIV-er','ថ្លើម','thlaeum','The large organ that cleans the blood and stores energy.','The virus can hurt your liver.','V'],
 ['body','lungs','lungz','សួត','suot','The two organs you breathe with.','I am going to listen to your lungs.','H'],
 ['body','gallbladder','GAWL-blad-er','ថង់ទឹកប្រមាត់','thâng teuk prâ-mat','A small bag under the liver that holds bile.','The pain is coming from your gallbladder.','K','Not the same as bladder (ប្លោកនោម), which holds urine.'],
-['body','bladder','BLAD-er','ប្លោកនោម','plaok noum','The bag in the body that holds urine.','Is your bladder full right now?','K','Not the same as gallbladder (ថង់ទឹកប្រមាត់).'],
+['body','bladder','BLAD-er','ប្លោកនោម','plaok noum','The bag in the body that holds urine.','Is your bladder full right now?','K','Not the same as gallbladder (ថង់ទឹកប្រមាត់).',{also:'ផ្លោកនោម'}],
 ['body','pancreas','PANG-kree-us','លំពែង','lum-peng','The organ that makes insulin.','Your pancreas does not make enough insulin.','K'],
 ['body','intestines','in-TES-tinz','ពោះវៀន','puoh vien','The long tube that food moves through after the stomach.','Food is moving slowly through your intestines.','K','The large intestine, or colon, is ពោះវៀនធំ. The small intestine is ពោះវៀនតូច.'],
 ['body','uterus','YOO-ter-us','ស្បូន','sboun','Where a baby grows. Also called the womb.','The ultrasound will look at your uterus.','H'],
@@ -490,7 +500,7 @@ const ROWS = [
 ['mind','anxiety','ang-ZY-uh-tee','ការថប់បារម្ភ','kar thâb ba-râm','Strong worry or fear that is hard to stop.','Does your anxiety keep you from sleeping?','K'],
 ['mind','stress','stres','ភាពតានតឹង','pheap tan-teung','Pressure from problems in life.','Stress can raise your blood pressure.','K'],
 ['mind','insomnia','in-SOM-nee-uh','គេងមិនលក់','kéng min luok','Trouble falling asleep or staying asleep.','How long have you had insomnia?','K'],
-['mind','nightmare','NYT-mair','យល់សប្តិអាក្រក់','yul sâb a-krâk','A very scary dream.','Do you have nightmares about the past?','D'],
+['mind','nightmare','NYT-mair','យល់សប្តិអាក្រក់','yul sâb a-krâk','A very scary dream.','Do you have nightmares about the past?','D','',{also:'សប្តិអាក្រក់'}],
 ['mind','trauma','TRAW-muh','ការប៉ះទង្គិចផ្លូវចិត្ត','kar pah tung-kich phlov chet','A deep hurt from something terrible that happened.','Many survivors of war live with trauma.','D','Doctors also say “trauma” for a body injury (របួស). Listen for which one is meant.'],
 ['mind','suicidal thoughts','soo-ih-SY-dul thawts','គំនិតធ្វើអត្តឃាត','kum-nit thveu at-ta-kheat','Thinking about ending your life.','Are you having suicidal thoughts?','H','Say it directly, even if it feels rude. The doctor needs the real answer. In the U.S., anyone can call or text 988 for help.'],
 ['mind','counseling','KOWN-suh-ling','ការប្រឹក្សា','kar preuk-sa','Talking with a trained person about your problems.','Counseling can help you feel less alone.','H'],
@@ -511,7 +521,7 @@ const ROWS = [
 ['court','witness','WIT-nis','សាក្សី','sak-sey','A person who saw or knows something about the case.','The witness will speak next.','T'],
 ['court','defendant','dih-FEN-dunt','ជនជាប់ចោទ','chun choab chaot','The person accused in the case.','The defendant needs an interpreter.','T'],
 ['court','prosecutor','PROS-ih-kyoo-ter','រដ្ឋអាជ្ញា','rôt a-chnha','The government lawyer who tries to prove the crime.','The prosecutor will ask you questions.','D','In Cambodia the word is ព្រះរាជអាជ្ញា, “royal prosecutor.” The U.S. has no king, so រដ្ឋអាជ្ញា, “state prosecutor,” fits better.'],
-['court','evidence','EV-ih-duns','ភ័ស្តុតាង','phoas-to-tang','Things or words that help show what is true.','This photo is evidence in the case.','T'],
+['court','evidence','EV-ih-duns','ភ័ស្តុតាង','phoas-to-tang','Things or words that help show what is true.','This photo is evidence in the case.','T','',{also:'ភស្តុតាង'}],
 ['court','testimony','TES-tih-moh-nee','សក្ខីកម្ម','sak-khey-kam','What a witness says in court after promising to tell the truth.','Her testimony lasted one hour.','T'],
 ['court','hearing','HEER-ing','សវនាការ','sa-va-na-kar','A meeting in court with a judge.','Your hearing is on Friday at nine.','T','Nothing to do with your ears.'],
 ['court','guilty plea','GIL-tee plee','ការព្រមទទួលពិរុទ្ធភាព','kar prum to-tuol pi-rut-thea-pheap','Telling the judge, “I did it.”','A guilty plea can affect your immigration status.','T','ទទួលកំហុស, “accept the fault,” can sound like saying sorry. A guilty plea is a legal choice with a punishment.'],
@@ -534,7 +544,7 @@ const ROWS = [
 ['imm','sign','syn','ចុះហត្ថលេខា','choh hat-tha-lé-kha','To write your name on a paper.','Do not sign anything you do not understand.','R','The g is silent.'],
 ['imm','passport','PAS-port','លិខិតឆ្លងដែន','li-khet chhlâng daen','The booklet you use to travel between countries.','Bring your passport to the interview.','R'],
 ['imm','fingerprints','FING-ger-prints','ស្នាមម្រាមដៃ','snam mream dai','The marks your fingertips leave.','They will take your fingerprints at the appointment.','D'],
-['imm','interview','IN-ter-vyoo','ការសម្ភាសន៍','kar sâm-pheah','A meeting where an officer asks you questions.','Your interview is on June fourth.','D']
+['imm','interview','IN-ter-vyoo','ការសម្ភាសន៍','kar sâm-pheah','A meeting where an officer asks you questions.','Your interview is on June fourth.','D','',{also:'សម្ភាសន៍'}]
 ];
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const WORDS = ROWS.map(r => ({ id: slug(r[1]), topic: r[0], en: r[1], say: r[2], km: r[3], rom: r[4], mean: r[5], ex: r[6], src: r[7], note: r[8] || '', alt: (r[9] && r[9].alt) || [], also: (r[9] && r[9].also) || '' }));
@@ -890,6 +900,128 @@ function soundTips(w) {
   else if (/z/.test(low)) tips.push('“z” is an s with your voice on. Feel your throat buzz.');
   else if (/[tdkpgb]$/.test(low)) tips.push('Khmer swallows the last sound of a word. In English, let it out so people hear it.');
   return tips.slice(0, 2);
+}
+
+/* ---------- Dictionary search ----------
+   An entry is { k: Khmer, r: Khmer in English letters, u: how common from 0 to 9, s: [[part of speech, meaning]], e: { English page: place in its list }, own } */
+/* The plain English in a meaning: "to extinguish, to put out (a fire)" gives extinguish and put out */
+const plainTerms = g => { let t = g, was; do { was = t; t = t.replace(/\([^()]*\)/g, ' '); } while (t !== was); return t.split(/[;,:\/]/).map(x => x.replace(/[“”"?!.…]/g, '').replace(/\s+/g, ' ').trim().replace(/^(?:to be|to|an?|the) /i, '')).filter(Boolean); };
+/* Khmer in English letters, without the marks and doubled vowels a person would not type */
+const foldRom = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ɑ/g, 'a').replace(/[əɛ]/g, 'e').replace(/ɔ/g, 'o').replace(/ɨ/g, 'i').replace(/ʊ/g, 'u').replace(/ŋ/g, 'ng').replace(/[^a-z]/g, '').replace(/([aeiou])\1+/g, '$1');
+const RARE = /^\([^)]*\b(?:royal|archaic|obsolete|rare|dated|historical|poetic|literary|dialect|dialectal|rustic|slang|figuratively|uncommon|in compounds)\b/i;
+const RUDE = /\([^)]*\b(?:vulgar|derogatory|offensive|slur|impolite)\b/i, FORMAL = /^\([^)]*\bformal\b/i;
+const OTHER = /^(?:\([^)]*\) )?(?:alternative|misspelling|abbreviation|initialism|short for|obsolete|archaic|synonym of)\b/i;
+function bookEntry([k, r, u, s, e, own]) {
+  const x = { k, r, u, s, e: e || {}, own: own !== 1 };
+  x.n = normKm(k); x.f = foldRom(r);
+  x.t = s.map(([, g]) => plainTerms(g).map(t => t.toLowerCase()));
+  x.l = s.map(([, g]) => g.toLowerCase());
+  return x;
+}
+/* How well one entry answers an English word: [points, which meaning] or null */
+function bookScore(x, q, word, part) {
+  let best = 0, at = 0, bad = 0;
+  const put = (n, i, low) => { if (n > best) { best = n; at = i; bad = low; } };
+  x.s.forEach(([, g], i) => {
+    if (!x.l[i].includes(q)) return;
+    const low = (RARE.test(g) ? 14 : FORMAL.test(g) ? 5 : 0) + (RUDE.test(g) ? 14 : 0) + (OTHER.test(g) ? 16 : 0);
+    x.t[i].forEach((t, j) => {
+      if (t === q) put(100 - Math.min(i, 4) * 4 - Math.min(j, 4) * 2 - low, i, low);
+      else if (t.endsWith(' ' + q)) put(70 - Math.min(20, t.length - q.length) / 2 - i - low / 2, i, low);   // a medical doctor is a doctor
+      else if (t.startsWith(q)) put((t[q.length] === ' ' ? 56 : 66 - Math.min(20, t.length - q.length)) - i - low / 2, i, low);
+    });
+    if (word.test(x.l[i])) put(40 - Math.min(i, 5) - low / 2, i, low);
+    else if (part.test(x.l[i])) put(28 - Math.min(i, 5) - low / 2, i, low);
+  });
+  for (const E in x.e) {
+    const e = E.toLowerCase();
+    if (e === q) best = Math.max(best + 8, 104 - bad) - Math.min(x.e[E], 6) * 2;
+    else if (e.startsWith(q)) put(68 - Math.min(20, e.length - q.length) - Math.min(x.e[E], 6), at, bad);
+  }
+  return best > 0 ? [best >= 72 ? best + x.u * 2 : Math.min(71, best + x.u), at] : null;   // 72 and up: the word itself is a meaning
+}
+/* Other shapes of an English word to try when the one typed is not there: kidneys, vomiting, stopped */
+function otherShapes(q) {
+  const out = [], add = s => { if (s.length > 1 && s !== q && !out.includes(s)) out.push(s); };
+  const cut = s => { add(s); add(s + 'e'); if (/([b-df-hj-np-tv-z])\1$/.test(s)) add(s.slice(0, -1)); };
+  if (/ies$/.test(q)) add(q.slice(0, -3) + 'y');
+  if (/[^s]s$/.test(q)) add(q.slice(0, -1));
+  if (/(?:s|x|z|ch|sh)es$/.test(q)) add(q.slice(0, -2));
+  if (/ied$/.test(q)) add(q.slice(0, -3) + 'y');
+  if (/ing$/.test(q)) cut(q.slice(0, -3));
+  if (/ed$/.test(q)) cut(q.slice(0, -2));
+  return out;
+}
+const SIGN = /[\u17b4-\u17d3\u17dd]/;             // a Khmer vowel or sign belongs to the letter before it
+/* Khmer is written without spaces. Take a phrase apart into the fewest words the dictionary knows, everyday ones first */
+function bookParts(book, q) {
+  const t = normKm(q), n = t.length, best = [];
+  best[n] = { cost: 0 };
+  for (let i = n - 1; i >= 0; i--) {
+    if (t[i - 1] === '\u17d2' || (i && SIGN.test(t[i]))) continue;      // not the start of a letter
+    let j = i + 1; while (j < n && SIGN.test(t[j])) j += t[j] === '\u17d2' ? 2 : 1;
+    best[i] = { cost: 3 + best[Math.min(j, n)].cost, to: Math.min(j, n) };  // a letter that fits no word
+    for (let k = i + 2; k <= n && k - i <= book.long; k++) {
+      const x = best[k] && book.n.get(t.slice(i, k));
+      if (x && x.s.some(s => s[0] !== 'phrase') && 1 - x.u * .03 + best[k].cost < best[i].cost) best[i] = { cost: 1 - x.u * .03 + best[k].cost, to: k, x };
+    }
+  }
+  const out = [];
+  for (let i = 0; i < n; i = best[i].to) if (best[i].x && !out.includes(best[i].x)) out.push(best[i].x);
+  return out;
+}
+/* Everything for one search: hits are [entry, meaning to show first]. as: what was searched instead. parts: only words inside the phrase */
+function bookFind(book, typed) {
+  const q = typed.trim().toLowerCase().replace(/\s+/g, ' ').replace(/[“”"?!.]+/g, '');
+  const order = list => list.sort((a, b) => b[0] - a[0] || Object.keys(b[2].e).length - Object.keys(a[2].e).length || a[2].k.length - b[2].k.length).map(([, at, x]) => [x, at]);
+  if (!q) return { hits: [] };
+  if (isKhmer(q)) {
+    const t = normKm(q), got = [];
+    for (const x of book.list) { const p = x.n === t ? 100 : x.n.startsWith(t) ? 70 - Math.min(40, x.n.length - t.length) : t.length > 1 && x.n.includes(t) ? 20 : 0; if (p) got.push([p, 0, x]); }
+    if (got.length) return { hits: order(got) };
+    return { hits: bookParts(book, q).map(x => [x, 0]), parts: true };
+  }
+  const run = (q, letters) => {
+    const word = new RegExp('(?:^|[^a-z])' + rx(q) + '(?![a-z])'), part = new RegExp('(?:^|[^a-z])' + rx(q)), f = letters ? foldRom(q) : '', got = [];
+    for (const x of book.list) {
+      let s = bookScore(x, q, word, part);
+      if (f.length > 2 && x.f && x.f.startsWith(f)) { const p = x.f === f ? 45 : 12; if (!s || s[0] < p) s = [p, 0]; }
+      if (s) got.push([s[0], s[1], x]);
+    }
+    return got;
+  };
+  const bare = q.replace(/^(?:to|an?|the) (?=.)/, ''), got = run(bare, true), top = g => g.reduce((m, x) => Math.max(m, x[0]), 0);
+  if (top(got) < 72) for (const s of otherShapes(bare)) { const g = run(s); if (top(g) >= 80) return { hits: order(g), as: s }; }
+  if (got.length) return { hits: order(got) };
+  /* Not there as a whole: the longest pieces of the phrase that are, three answers for each */
+  const seen = [], w = bare.split(' ').slice(0, 12);
+  for (let i = 0; w.length > 1 && i < w.length;) {
+    let n = Math.min(w.length - i, 4), hit = null;
+    for (; n > 0 && !hit; n--) {
+      const p = w.slice(i, i + n).join(' ');
+      if (n === 1 && (p.length < 3 || SMALL.has(p))) continue;
+      for (const s of [p, ...otherShapes(p)]) { const g = order(run(s).filter(x => x[0] >= 80)).slice(0, 3); if (g.length) { hit = g; i += n; break; } }
+    }
+    if (hit) hit.forEach(h => { if (!seen.some(y => y[0] === h[0])) seen.push(h); }); else i++;
+  }
+  return { hits: seen, parts: true };
+}
+/* English words worth practicing out loud, best first */
+function bookSay(x, typed) {
+  const q = (typed || '').trim().toLowerCase(), out = [];
+  const add = t => { if (/^[a-z][a-z' -]{0,27}$/i.test(t) && t.split(' ').length < 4 && !out.some(o => o.toLowerCase() === t.toLowerCase())) out.push(t); };
+  x.s.forEach(([, g]) => { if (!OTHER.test(g)) plainTerms(g).forEach(add); });
+  Object.keys(x.e).sort((a, b) => x.e[a] - x.e[b]).forEach(add);
+  const i = out.findIndex(t => t.toLowerCase() === q);
+  if (i > 0) out.unshift(out.splice(i, 1)[0]);
+  return out.slice(0, 6);
+}
+/* A short web address for an entry, made from the word itself, so links keep working after an update */
+const bookId = k => { let h = 0x811c9dc5; for (const c of k) h = Math.imul(h ^ c.codePointAt(0), 0x01000193) >>> 0; return h.toString(36); };
+function makeBook(words) {
+  const list = words.map(bookEntry), n = new Map(), id = new Map(), at = new Map();
+  for (const x of list) { if (!n.has(x.n)) n.set(x.n, x); x.id = bookId(x.k); id.set(x.id, x); at.set(x.k, x); }
+  return { list, n, id, at, long: list.reduce((m, x) => Math.max(m, x.n.length), 0) };
 }
 /* ---------- Small tools ---------- */
 const $ = (s, r) => (r || document).querySelector(s);
@@ -1443,7 +1575,8 @@ function found() {
 }
 function wordList() {
   const list = found(), none = find.draft ? 'No drafts left to check here.' : 'No words match. Try a shorter word, or search in Khmer.';
-  return `<p class="soft" style="margin-bottom:8px">${count(list.length, 'word')}</p>${list.length ? `<ul class="list">${list.map(wordRow).join('')}</ul>` : `<p>${none}</p>`}`;
+  return `<p class="soft" style="margin-bottom:8px">${count(list.length, 'word')}</p>${list.length ? `<ul class="list">${list.map(wordRow).join('')}</ul>` : `<p>${none}</p>`}
+    ${find.q.trim() ? `<button class="btn wide" style="margin-top:18px" data-act="lookup" data-q="${esc(find.q.trim())}">Look up “${esc(find.q.trim())}” in the dictionary</button>` : ''}`;
 }
 V.words = () => {
   const fixes = Object.keys(S.fix).filter(id => S.fix[id].km && WORD[id]).length;
@@ -1466,6 +1599,7 @@ function checkBlock(w) {
   return `<section class="sec" id="check"><h2>Is the Khmer right?</h2><p>${from}${w.also ? ` You may also see ${km(w.also)}.` : ''}</p>
     ${ok && !fix ? '<p>You marked this as right.</p>' : ''}
     <div class="row" style="margin-top:12px"><button class="btn sm" data-act="okword" data-id="${w.id}" aria-pressed="${!!ok}">${ok ? I('check') : ''}Looks right</button><button class="btn sm" data-act="fixopen" data-id="${w.id}">Change the Khmer</button></div>
+    <button class="link" data-act="lookup" data-q="${esc(w.en)}">Look it up in the dictionary</button>
     <div id="fixbox"></div>
     ${recBlock('km-' + w.id, { keep: true, label: 'Record the Khmer yourself' })}</section>`;
 }
@@ -1478,6 +1612,71 @@ V.word = id => {
     + `<section class="sec"><h2>In a sentence</h2><p class="mean" style="margin-top:6px">${esc(w.ex)}</p>${sayBlock('ex-' + id, { target: w.ex, long: true, rec: false, second: true })}</section>`
     + checkBlock(w)
     + `<div class="gap"></div><a class="btn wide" href="#word-${nx.id}">Next word: ${esc(nx.en)}</a>`;
+};
+
+/* ---------- Dictionary ----------
+   dictionary.json: about 12,000 Khmer words from Wiktionary, fetched the first time someone needs them */
+const Book = { data: null, wait: null, bad: false };
+function openBook(then) {
+  if (Book.data || Book.bad) return;
+  Book.wait = Book.wait || fetch('dictionary.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => { Book.data = makeBook(d.filter(Array.isArray)); }).catch(() => { Book.bad = true; });
+  Book.wait.then(() => {
+    Book.wait = null;
+    const at = route().name;
+    if (at === 'dict' && $('#dictlist')) $('#dictlist').innerHTML = dictList();
+    else if (at === 'look') render(true);
+    if (then) then();
+  });
+}
+const bookWait = () => Book.bad ? '<p>The dictionary did not open. Check your connection, then try again.</p><button class="btn" style="margin-top:12px" data-act="bookagain">Try again</button>' : '<p class="soft">Opening the dictionary…</p>';
+let look = store.get('kip-look', 'session') || { q: '', say: '', n: 40 };
+const keepLook = () => store.set('kip-look', look, 'session');
+const spoken = g => plainTerms(g).filter(t => !isKhmer(t)).join(', ');
+function bookRow([x, at]) {
+  const say = bookSay(x, look.q)[0] || spoken(x.s[at][1]), gist = [x.s[at], ...x.s.filter((s, i) => i !== at)].slice(0, 4).map(s => s[1]).join('; ');
+  return `<li><a class="item" href="#look-${x.id}"><b class="k" lang="km">${esc(x.k)}</b>${S.rom && x.r ? `<span class="soft small">${esc(x.r)}</span>` : ''}<span class="gist">${mixed(gist)}</span></a>${say ? `<button class="ico" data-act="speak" data-text="${esc(say)}" aria-label="Listen: ${esc(say)}">${I('speaker')}</button>` : ''}</li>`;
+}
+/* The practice words that fit come first, because most of them were found in print */
+function practiceHits(typed) {
+  const q = typed.trim().toLowerCase(), k = isKhmer(q) ? normKm(q) : '';
+  if (q.length < 2) return [];
+  const rank = w => k ? (normKm(kmOf(w)) === k ? 2 : normKm(kmOf(w)).includes(k) ? 1 : 0) : Math.max(...[w.en, ...w.alt].map(t => t.toLowerCase()).map(t => t === q ? 3 : t.startsWith(q) ? 2 : (' ' + t).includes(' ' + q) ? 1 : 0));
+  return WORDS.map(w => [rank(w), w]).filter(r => r[0]).sort((a, b) => b[0] - a[0]).slice(0, 3).map(r => r[1]);
+}
+function dictList() {
+  if (!Book.data) return bookWait();
+  const q = look.q.trim();
+  if (!q) return `<p>${Book.data.list.length.toLocaleString('en-US')} Khmer words with their English meanings. Type in English or Khmer. For example:</p><div class="also">${['liver', 'insurance', 'ហត់'].map(t => `<button class="btn sm" data-act="lookup" data-q="${t}">${mixed(t)}</button>`).join('')}</div>`;
+  const r = bookFind(Book.data, q), mine = practiceHits(q), n = r.hits.length, show = r.hits.slice(0, look.n);
+  const say = !n ? `Nothing found for “${mixed(q)}” in the dictionary. Try a shorter word${mine.length ? '' : isKhmer(q) ? ', or type it in English' : ', or type it in Khmer'}.` : r.parts ? 'The whole phrase is not in the dictionary. These words are in it:' : r.as ? `Nothing for “${esc(q)}.” Here is “${esc(r.as)}”:` : count(n, 'word');
+  return `${mine.length ? `<h2 style="margin-bottom:10px">In your practice words</h2><ul class="list">${mine.map(wordRow).join('')}</ul><h2 style="margin-bottom:6px">In the dictionary</h2>` : ''}<p class="soft found">${say}</p>
+    ${n ? `<ul class="list">${show.map(bookRow).join('')}</ul>` : ''}${n > show.length ? `<button class="btn wide" style="margin-top:16px" data-act="lookmore">Show more</button>` : ''}
+    ${n ? '<p class="sec note">From Wiktionary, a free dictionary written by volunteers. It can be wrong. <a href="#sources">Where the words came from</a></p>' : ''}`;
+}
+V.dict = () => {
+  openBook();
+  return head('Dictionary', 'វចនានុក្រម') + `<input class="inp" id="dq" type="search" enterkeyhint="search" placeholder="Search English or Khmer" aria-label="Search the dictionary" value="${esc(look.q)}" autocomplete="off" autocapitalize="off" spellcheck="false" style="margin-bottom:14px"><div id="dictlist">${dictList()}</div>`;
+};
+/* A meaning, with its label in grey and links to other Khmer words */
+function senseText(g) {
+  const m = g.match(/^(\([^()]*\)) (.+)$/), link = t => t.split(/([\u1780-\u17ff]+(?: [\u1780-\u17ff]+)*)/).map((p, i) => { if (!(i % 2)) return esc(p); const x = Book.data.at.get(p); return x ? `<a lang="km" href="#look-${x.id}">${esc(p)}</a>` : km(p); }).join('');
+  return m ? `<span class="soft">${link(m[1])}</span> ${link(m[2])}` : link(g);
+}
+V.look = id => {
+  openBook();
+  const up = back('dict', 'Dictionary');
+  if (!Book.data) return up + `<div style="margin-top:14px">${bookWait()}</div>`;
+  const x = Book.data.id.get(id); if (!x) return V.dict();
+  const words = bookSay(x, look.q), say = words.includes(look.say) ? look.say : words[0];
+  const told = x.s.flatMap(([, g]) => plainTerms(g).map(t => t.toLowerCase())), more = x.own ? Object.keys(x.e).filter(E => !told.includes(E.toLowerCase())) : [];
+  const mine = WORDS.filter(w => [kmOf(w), w.km, w.also].some(t => t && normKm(t) === x.n)), page = x.own ? x.k.replace(/ /g, '_') + '#Khmer' : Object.keys(x.e)[0] + '#Translations';
+  const url = 'https://en.wiktionary.org/wiki/' + page.split('#').map(encodeURIComponent).join('#');
+  return up + cloth(`<h1 class="big${kmSize(x.k)}" lang="km" tabindex="-1">${esc(x.k)}</h1>${S.rom && x.r ? `<p class="rom">${esc(x.r)}</p>` : ''}${kmVoice() ? `<button class="btn sm" style="margin-top:8px" data-act="speakkm" data-key="look" data-text="${esc(x.k)}">${I('speaker')}Hear the Khmer</button>` : ''}
+      ${say ? `<p class="what" style="margin-top:12px">In English</p><p class="big${enSize(say)}">${esc(say)}</p>${sayBlock('look-' + say.toLowerCase().replace(/[^a-z]+/g, '-'), { target: say })}` : ''}`)
+    + (words.length > 1 ? `<section class="sec" style="margin-top:20px"><h2>Say another word for it</h2><div class="also" style="margin-top:10px">${words.map(t => `<button class="btn sm${t === say ? ' on' : ''}" data-act="looksay" data-t="${esc(t)}" aria-pressed="${t === say}">${esc(t)}</button>`).join('')}</div></section>` : '')
+    + `<section class="sec"><h2>${x.s.length > 1 ? 'All meanings' : 'Meaning'}</h2><ul class="senses">${x.s.map(([p, g], i) => `<li><span>${i && x.s[i - 1][0] === p ? '' : `<small>${esc(p)}</small>`}${senseText(g)}</span>${spoken(g) ? `<button class="ico" data-act="speak" data-text="${esc(spoken(g))}" aria-label="Listen to this meaning">${I('speaker')}</button>` : ''}</li>`).join('')}</ul>${more.length ? `<p style="margin-top:12px">Wiktionary also gives it for: ${more.map(esc).join(', ')}.</p>` : ''}</section>`
+    + (mine.length ? `<section class="sec"><h2 style="margin-bottom:10px">In your practice words</h2><ul class="list">${mine.map(wordRow).join('')}</ul></section>` : '')
+    + `<p class="sec note">${x.own ? 'From Wiktionary, a free dictionary written by volunteers. It can be wrong.' : `Wiktionary has no page for this Khmer word. It is only in the list of translations for “${esc(Object.keys(x.e)[0])},” so check it with a fluent speaker.`} <a href="${esc(url)}" target="_blank" rel="noopener">${x.own ? 'See this word on Wiktionary' : 'See that list'}</a></p>`;
 };
 
 /* Practice */
@@ -1606,6 +1805,7 @@ V.sources = () => {
     + `<p>Claude, an AI, wrote this app. It is for practice, not for use during a real medical visit.</p>
     <section class="sec"><h2>Khmer words</h2><p>${WORDS.length - n.D} of ${WORDS.length} Khmer words were found in printed or published Khmer. The other ${n.D} are drafts. A printed word can still be wrong for your patient, so ask an experienced interpreter when it matters.</p>
       <ul class="srcs">${Object.keys(SOURCES).map(k => `<li><a href="${esc(SOURCES[k].url)}" target="_blank" rel="noopener">${esc(SOURCES[k].name)}</a><br><span class="soft">${count(n[k], 'word')}</span></li>`).join('')}</ul></section>
+    <section class="sec"><h2>Dictionary</h2><p>The dictionary comes from <a href="https://en.wiktionary.org/wiki/Category:Khmer_lemmas" target="_blank" rel="noopener">Wiktionary</a>, a free dictionary written by volunteers. We joined and shortened its entries on December 23, 2026. Nobody has checked them for this app. The dictionary text can be shared under the <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">Creative Commons BY-SA 4.0 license</a>${onClaude ? '' : ', and so can <a href="dictionary.json">our copy</a>'}.</p></section>
     <section class="sec"><h2>Everything else in Khmer</h2><p>The Khmer in the calls, the lines and the buttons is a draft that no person has checked yet. The Khmer in English letters is only a rough guide.</p></section>
     <section class="sec"><h2>Khmer beliefs about illness</h2><p>From <a href="https://ethnomed.org/?p=471" target="_blank" rel="noopener">EthnoMed on wind illness</a>, <a href="http://www.khyalattack.com/" target="_blank" rel="noopener">khyalattack.com</a> and <a href="https://kh.boell.org/en/node/803" target="_blank" rel="noopener">Dr. Chhim Sotheara on broken courage</a>.</p></section>
     <section class="sec"><h2>Your voice and your progress</h2><p>When you tap “Say it,” your browser may send the sound to its own speech service, such as Google or Apple, to turn it into text. ${onClaude ? 'Recordings you make stay on this device.' : 'Your progress and any recordings you make stay on this device.'}${iOS27 ? ' The orange microphone dot can stay on for a while after a check. It goes off when you leave this page.' : ''}</p><p>“Clear” means the browser understood the word. It does not grade your accent.</p>
@@ -1645,6 +1845,10 @@ const ACT = {
   },
   reload: b => { store.set('kip-again', 1, 'session'); store.set('kip-mic', { key: b.dataset.key, rec: !b.dataset.key, again: true, t: Date.now(), hash: location.hash }, 'session'); location.reload(); },
   copylink: async () => { try { await navigator.clipboard.writeText(pageLink()); toast('Link copied.'); } catch (e) { toast('The link is ' + pageLink()); } },
+  lookup: b => { look = { q: b.dataset.q, say: '', n: 40 }; keepLook(); spots['dict-'] = 0; go('dict'); },
+  lookmore: () => { look.n += 60; keepLook(); $('#dictlist').innerHTML = dictList(); },
+  looksay: b => { const t = b.dataset.t; look.say = t; keepLook(); render(true); const n = [...document.querySelectorAll('[data-act=looksay]')].find(x => x.dataset.t === t); if (n) n.focus({ preventScroll: true }); },
+  bookagain: () => { Book.bad = false; render(true); },
   start: () => startRun(todayPlan()),
   startlist: () => {
     const list = found(), p = todayPlan(list);
@@ -1729,7 +1933,11 @@ document.addEventListener('submit', e => {
   } else if (kind === 'call') callHeard({ text });
   else if (kind === 'fix') { const w = WORD[f.dataset.id]; S.fix[w.id] = { km: text === w.km ? '' : text, t: Date.now() }; save(); render(true); toast('Saved. This app now uses your version.'); }
 });
-document.addEventListener('input', e => { if (e.target.id === 'q') { find.q = e.target.value; store.set('kip-find', find, 'session'); $('#wordlist').innerHTML = wordList(); } });
+document.addEventListener('input', e => {
+  if (e.target.id === 'q') { find.q = e.target.value; store.set('kip-find', find, 'session'); $('#wordlist').innerHTML = wordList(); }
+  else if (e.target.id === 'dq') { look = { q: e.target.value, say: '', n: 40 }; keepLook(); $('#dictlist').innerHTML = dictList(); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.isComposing && /^d?q$/.test(e.target.id)) e.target.blur(); });   // puts the phone's keyboard away
 document.addEventListener('change', e => {
   const t = e.target;
   if (t.name === 'field') { S.field = t.value; find.topic = ''; store.set('kip-find', find, 'session'); save(); render(true); const r = $(`[name=field][value=${t.value}]`); if (r) r.focus({ preventScroll: true }); }
@@ -1741,11 +1949,11 @@ document.addEventListener('change', e => {
 });
 
 /* ---------- Moving around ---------- */
-const TAB_OF = { today: 'today', practice: 'today', words: 'words', word: 'words', calls: 'calls', call: 'calls', job: 'job', rules: 'job', lines: 'job', test: 'job', sources: 'today' };
+const TAB_OF = { today: 'today', practice: 'today', words: 'words', word: 'words', dict: 'dict', look: 'dict', calls: 'calls', call: 'calls', job: 'job', rules: 'job', lines: 'job', test: 'job', sources: 'today' };
 function route() {
   let h = ''; try { h = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
-  const m = h.match(/^(word|call)-([a-z0-9-]+)$/);
-  return m ? { name: m[1], arg: m[2] } : { name: V[h] && h !== 'word' && h !== 'call' ? h : 'today', arg: '' };
+  const m = h.match(/^(word|call|look)-([a-z0-9-]+)$/);
+  return m ? { name: m[1], arg: m[2] } : { name: V[h] && !/^(word|call|look)$/.test(h) ? h : 'today', arg: '' };
 }
 function go(name) { if (location.hash === '#' + name) render(); else location.hash = name; }
 const spots = {};
@@ -1763,7 +1971,7 @@ function render(stay) {
   document.querySelectorAll('#tabs a').forEach(a => { if (a.hash === '#' + TAB_OF[r.name]) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
   if (stay) window.scrollTo(0, y);
   else {
-    window.scrollTo(0, moved && (r.name === 'words' || r.name === 'calls' || r.name === 'job') ? spots[id] || 0 : 0);
+    window.scrollTo(0, moved && /^(words|dict|calls|job)$/.test(r.name) ? spots[id] || 0 : 0);
     const h = here && $('h1', view); if (h) h.focus({ preventScroll: true });
   }
   here = id;
@@ -1779,7 +1987,7 @@ function start(saved) {
   if (!onClaude) $('#tabs [data-act=share]').hidden = false;
   render();
   if (waiting && waiting.rec) toast(waiting.again ? 'Tap the record button, then choose Allow.' : 'If you allowed the microphone, tap the record button again.');
-  else if (waiting && heardBox(waiting.key)) heardBox(waiting.key).innerHTML = waiting.again ? '<p>Tap “Say it,” then choose Allow.</p>' : '<p>If you allowed the microphone, tap “Say it” again.</p>';
+  else if (waiting) { const tell = () => { const b = heardBox(waiting.key); if (b) b.innerHTML = waiting.again ? '<p>Tap “Say it,” then choose Allow.</p>' : '<p>If you allowed the microphone, tap “Say it” again.</p>'; }; if (/^look-/.test(waiting.key)) openBook(tell); else tell(); }
   store.del('kip-mic', 'session');
   Rec.start().then(() => { if (Rec.keys.size && !document.body.classList.contains('run')) render(true); });
   Cloud.start(); Ask.start(); Dict.start();
